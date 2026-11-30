@@ -125,6 +125,7 @@ Sources: project PDF sections 5, 12, 13, 14, 16; https://github.com/JYChen18/Dex
 | `original_team_README.md` | The earlier README from the stage 2 database design package. |
 | `primary_split.csv` | Train/validation/test split assignments. |
 | `sample_allocation.csv` | Sample of the dataset assigned to us. |
+| `group_report.md` | Report of research background, data, and database system. |
 
 ### Generated export files
 
