@@ -1,5 +1,6 @@
 # Group Report
-Amarachi, Diana, Paige, Yash
+CS430: Database Systems
+Members: Amarachi, Diana, Paige, Yash
 
 ## Project Overview
 
