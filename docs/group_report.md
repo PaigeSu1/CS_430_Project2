@@ -108,13 +108,23 @@ verify_exports.py checks the exported CSV row counts, column counts, and malform
 
 ## Quality Issues
 
-
+- The `scene_id` column contained no values (BODex does not provide scene
+  links), so these cells were filled with NULL. 
+- 3,551 LEAP grasps (0.78%) failed the `bodex_joints_within_mjcf_limits`
+  check. Allegro and Shadow had no failures. These grasps were kept and
+  flagged in `grasp_validity_flags` rather than deleted, and their original
+  BODex metrics were not changed.
+- The import reported 3,549 newly identified joint-limit failures instead of
+  3,551. The difference of 2 is likely from grasps that were already loaded
+  in an earlier test import and skipped as duplicates.
+- `ingest_runs_export.csv` has 9,566 rows for 9,552 source files because of
+  extra runs from earlier test imports.
 
 ## Limitions
 
 - RAM and memory: The source files are very large, so loading them whole can exhaust RAM. Import in chunks or batches rather than reading everything at once.
 - Processing time: Large files make ETL and validation slow, so full reloads are costly.
-- When running our program, we faced the issue with loading everything in. The full build was not runnable because it needs about 30 GB of disk space, which none is us have access to.
+- When running our program, we faced the issue with loading everything in. The full build was not runnable because it needs about 30 GB of disk space, which none of our team members had access to. 
 
 ## Actual SQL Findings
 
