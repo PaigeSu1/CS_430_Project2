@@ -31,6 +31,98 @@ Sources: project PDF sections 5, 12, 13, 14, 16; https://github.com/JYChen18/Dex
 - Three Dex-Net-only tables remain empty. Reference data for other datasets is seeded, but no other team's objects or grasps are imported. Metric units with no documented unit are NULL; export spelling of absent units and check origin must be compared with the instructor's exact contract if supplied. `load_time` is the local representation of the PDF's “load time” origin.
 - Cross-table invariants (hand joint counts, stage completeness, source consistency, per-metric dataset compatibility) are enforced by ETL plus SQL validation; CHECK alone cannot reference other tables. Local surrogate IDs never appear in research exports. Missing physical properties are NULL with `set_by_protocol`, not zeros. Positive-only BODex metric is always one; never compute a success rate.
 
+## File Descriptions
+
+### Root folder
+
+| File | Description |
+|------|-------------|
+| `README.md` | Project overview, setup instructions and design decisions. |
+| `check_schema.sql` | Checks that the database structure and reference data are present. |
+| `schema.sql` | Creates the 20 database tables and their constraints. |
+| `seed_reference_data.sql` | Populates the reference tables (datasets, grippers, metrics, validity checks). |
+| `resolve_joint_limits.py` |  Downloads the hand model XML files at the pinned DexGraspBench commit and extracts the limits for all 54 joints. Writes `schema/verified_evaluation_limits.sql` and `.csv`. Requires internet and does not modify MySQL. |
+| `prepare_team3_v2.py` | Verifies the four BODex archives and `team_3.csv` by checksum, then extracts only Team 3's files into `data/`. Writes audit reports and a PASS/REVIEW_REQUIRED summary to `prep/`. Requires NumPy; it does not create a database. |
+| `check_data.py` | Quick check of the extracted data. Confirms that all 9,552 grasp files load, that the three stage arrays match in shape, and that grasp counts match `team_3.csv`. Passes only at 1,359,944 grasps in total. |
+| `test_mysql.py` | Connection test. Prompts for a MySQL user (default `root`) and password, connects to `cs430_team3` on localhost, and prints the list of tables. If it prints the 20 tables, the connection and schema are working. |
+| `requirements.txt` | Lists the Python packages needed to run the scripts (NumPy and MySQL Connector). Install them with `pip install -r requirements.txt`. |
+| `team_3.csv` | Team 3's assigned data. |
+| `scale010.npy` | Sample raw BODex grasp file for one mug object at scale variant 010. Holds pregrasp, grasp and squeeze configurations (about 160 grasps) and the path to its scene file. |
+| `2412.16490v3.pdf` | Reference research paper |
+| `DATA_DICTIONARY.csv` | Definitions of the tables and columns. |
+| `team_3_data_dictionary.csv` | Definitions of the variables and the number of unique values. |
+| `SOURCE INVENTORY.csv` | Inventory of the source data files. |
+
+### `etl/` (Python scripts)
+
+| File | Description |
+|------|-------------|
+| `db_connection.py` | Establishes the MySQL connection using locally supplied credentials. |
+| `inspect_bodex.py` | Examines original NumPy files, configuration dimensions, source fields and sample records. |
+| `validate_bodex.py` | Performs source-level validation of the assigned BODex dataset. |
+| `validation_checks.py` | Contains reusable functions for the five required BODex validity checks. |
+| `test_validation.py` | Tests the validation functions against a sample original grasp. |
+| `prepare_import.py` | Earlier development version used to test source parsing before inserting records into MySQL. |
+| `test_database_import.py` | Earlier database insertion test. May require updating to match the final importer. |
+| `import_bodex.py` | Main ETL program. Reads source files, validates records, inserts normalized data, records provenance and prevents duplicate imports. |
+| `export_data.py` | Generates the six standardized research CSV files from MySQL. |
+| `generate_export_sql.py` | Generates the six SQL SELECT statements required for Query H. |
+| `verify_exports.py` | Checks exported CSV row counts, column counts and malformed records. |
+| `__pycache__/` | Automatically generated Python compiled files (`.pyc`). |
+
+### `schema/` (database definition)
+
+| File | Description |
+|------|-------------|
+| `schema.sql` | Creates the 20 database tables, primary keys, foreign keys, uniqueness rules and other constraints. |
+| `seed_reference_data.sql` | Populates the controlled reference tables with dataset, gripper, metric and validation definitions. |
+| `verified_evaluation_limits.sql` | Populates the robotic hand evaluation joint limits. |
+| `verified_evaluation_limits.csv` | CSV copy of the verified joint limits, generated alongside the SQL file. |
+| `check_schema.sql` | Checks that the database structure and reference information are available. |
+
+### `sql/` (queries and views)
+
+| File | Description |
+|------|-------------|
+| `queries.sql` | Contains the required Queries A–H and eight additional research queries, I–P. |
+| `export_queries.sql` | Contains the six SQL statements used to generate standardized research exports. |
+| `validate_database.sql` | Contains 28 validation queries for checking database completeness, consistency and integrity. |
+| `views.sql` | Creates the `v_grasp_details` and `v_validity_summary` database views. |
+| `test_connection.sql` | Simple SQL script to test the database connection. |
+
+### `docs/` (documentation and supporting files)
+
+| File | Description |
+|------|-------------|
+| `CS430_Project_Instructions.pdf` | Official project instructions from the course. |
+| `CS430_Project_Lecture.pdf` | Course lecture slides for the project. |
+| `SHARED_DATABASE_CONTRACT.md` | This project builds a MySQL database of robotic grasping data from BODex, designed to follow the CS 430 Shared Database Contract so it can be combined with the other teams' databases. |
+| `ER_Diagram.mwb` | MySQL Workbench model file for the ER diagram. |
+| `ER_Diagram.pdf` | PDF export of the ER diagram. |
+| `DATA_DICTIONARY.csv` | Definitions of the tables and columns. |
+| `team_3_data_dictionary.csv` | Definitions of the variables and the number of unique values. |
+| `SOURCE INVENTORY .csv` | Inventory of the source data files. |
+| `VALIDATION_LOG.csv` | Log of the validation checks and their results. |
+| `validation_report.md` | Written report of the validation findings. |
+| `source_validation_results.txt` | Output from the source-level validation (`validate_bodex.py`). (to confirm) |
+| `export_verification_results.txt` | Output from the export check (`verify_exports.py`). |
+| `original_team_README.md` | The earlier README from the stage 2 database design package. |
+| `primary_split.csv` | Train/validation/test split assignments. |
+| `sample_allocation.csv` | Sample of the dataset assigned to us. |
+
+### Generated export files
+
+These are produced by `etl/export_data.py`.
+
+| File | Description |
+|------|-------------|
+| `export_manifest.csv` | Original object and grasp identifiers, gripper information, metrics, splits and source provenance. |
+| `object_properties_export.csv` | Object scales, physical properties and missing-value information. |
+| `scene_links_export.csv` | Scene-to-object relationships. Header-only for BODex because actual scene links are not provided. |
+| `grasp_validity_export.csv` | Individual validity check outcomes for each grasp. |
+| `ingest_runs_export.csv` | Import history, source checksums, parsed and loaded counts, and validation summaries. |
+| `grasp_configurations_export.csv` | Pregrasp, grasp and squeeze configurations, including translations, quaternions and joint values. |
+
 ## Next stage
 
 Send the output of `check_schema.sql` and `prep/preparation_summary.json` (especially nonfinite/rejected counts). Then implement batched ETL and validation using the actual prepared file inventory. This package does not yet contain the ETL, 16 project queries, two views, six exports, ERD, or final reports.
