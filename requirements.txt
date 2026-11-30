@@ -1,2 +1,2 @@
 numpy
-mysql-connector-python
+mysql-connector-python>=9.2.0
