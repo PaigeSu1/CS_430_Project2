@@ -31,6 +31,36 @@ Sources: project PDF sections 5, 12, 13, 14, 16; https://github.com/JYChen18/Dex
 - Three Dex-Net-only tables remain empty. Reference data for other datasets is seeded, but no other team's objects or grasps are imported. Metric units with no documented unit are NULL; export spelling of absent units and check origin must be compared with the instructor's exact contract if supplied. `load_time` is the local representation of the PDF's “load time” origin.
 - Cross-table invariants (hand joint counts, stage completeness, source consistency, per-metric dataset compatibility) are enforced by ETL plus SQL validation; CHECK alone cannot reference other tables. Local surrogate IDs never appear in research exports. Missing physical properties are NULL with `set_by_protocol`, not zeros. Positive-only BODex metric is always one; never compute a success rate.
 
+## File Descriptions
+
+| File | Description |
+|------|-------------|
+| db_connection.py | Establishes the MySQL connection using locally supplied credentials. |
+| inspect_bodex.py | Examines original NumPy files, configuration dimensions, source fields and sample records. |
+| validate_bodex.py | Performs source-level validation of the assigned BODex dataset. |
+| validation_checks.py | Contains reusable functions for the five required BODex validity checks. |
+| test_validation.py | Tests the validation functions against a sample original grasp. |
+| prepare_import.py | Earlier development version used to test source parsing before inserting records into MySQL. |
+| test_database_import.py | Earlier database insertion test. May require updating to match the final importer. |
+| import_bodex.py | Main ETL program. Reads source files, validates records, inserts normalized data, records provenance and prevents duplicate imports. |
+| export_data.py | Generates the six standardized research CSV files from MySQL. |
+| generate_export_sql.py | Generates the six SQL SELECT statements required for Query H. |
+| verify_exports.py | Checks exported CSV row counts, column counts and malformed records. |
+| schema.sql | Creates the 20 database tables, primary keys, foreign keys, uniqueness rules and other constraints. |
+| seed_reference_data.sql | Populates the controlled reference tables with dataset, gripper, metric and validation definitions. |
+| verified_evaluation_limits.sql | Populates the robotic hand evaluation joint limits. |
+| check_schema.sql | Checks that the database structure and reference information are available. |
+| queries.sql | Contains the required Queries A–H and eight additional research queries, I–P. |
+| export_queries.sql | Contains the six SQL statements used to generate standardized research exports. |
+| validate_database.sql | Contains 28 validation queries for checking database completeness, consistency and integrity. |
+| views.sql | Creates the v_grasp_details and v_validity_summary database views. |
+| export_manifest.csv | Original object and grasp identifiers, gripper information, metrics, splits and source provenance. |
+| object_properties_export.csv | Object scales, physical properties and missing-value information. |
+| scene_links_export.csv | Scene-to-object relationships. Header-only for BODex because actual scene links are not provided. |
+| grasp_validity_export.csv | Individual validity check outcomes for each grasp. |
+| ingest_runs_export.csv | Import history, source checksums, parsed and loaded counts, and validation summaries. |
+| grasp_configurations_export.csv | Pregrasp, grasp and squeeze configurations, including translations, quaternions and joint values. |
+
 ## Next stage
 
 Send the output of `check_schema.sql` and `prep/preparation_summary.json` (especially nonfinite/rejected counts). Then implement batched ETL and validation using the actual prepared file inventory. This package does not yet contain the ETL, 16 project queries, two views, six exports, ERD, or final reports.
