@@ -4,7 +4,11 @@ This package implements the 20 logical tables from the project instructions, sha
 
 ## Project Overview
 
+This project is Team 3's implementation of the CS 430 Multi-Source Robotic Grasping Database project at Truman State University. Our goal is to design and implement a relational MySQL database that organizes robotic grasping data from the BODex dataset.
 
+The database is designed to store information about robotic hands, objects, grasp configurations, simulation metrics, validity checks, dataset sources, and data provenance. It follows the project's requirements for a normalized relational design (Third Normal Form, or 3NF), using primary keys, foreign keys, unique constraints, and appropriate data types to maintain data integrity and consistency.
+
+The overall purpose of our work is to create a reliable, structured, and extensible database that can eventually integrate Team 3's assigned robotic grasping data with the databases developed by the other project teams. By following the shared database contract, our implementation supports consistent data storage, validation, querying, and standardized research exports across all eight teams.
 
 ## Create and inspect the database
 
