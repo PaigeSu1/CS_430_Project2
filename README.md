@@ -1,4 +1,4 @@
-# Team 3 — MySQL database design 
+# Team 3 — MySQL Database Design 
 
 This package implements the 20 logical tables from the project instructions, shared contract v1.1. It is a Team 3 implementation, not the instructor's original reference DDL. It does not import the dataset. The BODex data has been imported through the ETL pipeline, and the project implementation and documentation are complete. The ERD is included in the project documentation. Keep the prepared data/ and prep/ directories unchanged.
 
