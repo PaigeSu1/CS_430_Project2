@@ -17,11 +17,16 @@ The completed implementation includes:
 - SQL research queries: Implemented the required Queries A–H and eight additional research queries (I–P).
 - Database views: Created v_grasp_details and v_validity_summary to simplify access to grasp information and validity outcomes.
 
-## Research Background
+## Research Background Summary
+
+
 
 ## Source Inventory
 
 ## ER Diagram
+
+A pdf of out ER diagram can be found in the docs folder. It is labeled as `ER_Diagram.pdf`. 
+This ER diagram has 
 
 ## Relational Design
 
