@@ -106,19 +106,19 @@ export_data.py generates the six standardized research CSV files from MySQL.
 generate_export_sql.py generates the six SQL SELECT statements required for Query H.
 verify_exports.py checks the exported CSV row counts, column counts, and malformed records.
 
-## Actual SQL Findings
-
-tbd
-
 ## Quality Issues
 
-null values
-one of the files was reading through the hands and some got voided since they didnt have data (2000-3000), still works but when you process the data 
+
 
 ## Limitions
 
 - RAM and memory: The source files are very large, so loading them whole can exhaust RAM. Import in chunks or batches rather than reading everything at once.
 - Processing time: Large files make ETL and validation slow, so full reloads are costly.
+- When running our program, we faced the issue with loading everything in. The full build was not runnable because it needs about 30 GB of disk space, which none is us have access to.
+
+## Actual SQL Findings
+
+tbd
 
 ## Conclusion
 
