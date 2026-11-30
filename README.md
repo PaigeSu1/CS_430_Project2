@@ -131,6 +131,3 @@ These are produced by `etl/export_data.py`.
 | `ingest_runs_export.csv` | Import history, source checksums, parsed and loaded counts, and validation summaries. |
 | `grasp_configurations_export.csv` | Pregrasp, grasp and squeeze configurations, including translations, quaternions and joint values. |
 
-## Next stage
-
-Send the output of `check_schema.sql` and `prep/preparation_summary.json` (especially nonfinite/rejected counts). Then implement batched ETL and validation using the actual prepared file inventory. This package does not yet contain the ETL, 16 project queries, two views, six exports, ERD, or final reports.
