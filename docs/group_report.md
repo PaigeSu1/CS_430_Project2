@@ -34,10 +34,21 @@ This ER diagram has
 
 ## ETL Approach
 
+exporting and importing testing validation files - validation
+
 ## Actual SQL Findings
+
+tbd
 
 ## Quality Issues
 
+null values
+one of the files was reading through the hands and some got voided since they didnt have data (2000-3000), still works but when you process the data 
+
 ## Limitions
 
+ram and memory
+
 ## Conclusion
+
+summary 
