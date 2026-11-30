@@ -110,6 +110,7 @@ Sources: project PDF sections 5, 12, 13, 14, 16; https://github.com/JYChen18/Dex
 | `primary_split.csv` | Train/validation/test split assignments. |
 | `sample_allocation.csv` | Sample of the dataset assigned to us. |
 | `group_report.md` | Report of research background, data, and database system. |
+| `group_contribution.md` | What each member did for this project. |
 
 ### Generated export files
 
