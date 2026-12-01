@@ -7,30 +7,55 @@ This package implements the 20 logical tables from the project instructions, sha
 team3_cs430_final/
 
   README.md
+  
   requirements.txt
+  
   config.example.env
+  
   allocation/
+    
     team_3.csv
+  
   schema/
+  
     schema.sql
+    
     Seed_reference_data.sql- needs to be looked at; confusing at the moment 
+  
   etl/
+  
     sql/
+    
       queries.sql
+    
     docs/
+    
       erd.pdf
+      
       group_report.md
+      
       validation_report.md
+      
       GROUP_CONTRIBUTIONS.md
+      
       SOURCE_INVENTORY.csv
+      
       DATA_DICTIONARY.csv 
+      
       VALIDATION_LOG.csv
+    
     exports/
+    
       export_manifest.csv
+      
       object_properties_export.csv
+      
       scene_links_export.csv
+      
       grasp_validity_export.csv
+      
       ingest_runs_export.csv
+      
       grasp_configurations_export.csv
 
       
