@@ -1,10 +1,6 @@
-
 USE cs430_team3;
 
--- ==========================================
 -- VIEW 1: Grasp research details
--- ==========================================
-
 CREATE OR REPLACE VIEW v_grasp_details AS
 
 SELECT
@@ -32,10 +28,7 @@ JOIN grasp_metrics m
     ON g.grasp_id = m.grasp_id;
 
 
--- ==========================================
 -- VIEW 2: Validity summary by robotic hand
--- ==========================================
-
 CREATE OR REPLACE VIEW v_validity_summary AS
 
 SELECT
