@@ -13,7 +13,7 @@ The overall purpose of our work is to create a reliable, structured, and extensi
 The completed implementation includes:
 - ETL pipeline: Developed Python extraction, transformation, and loading scripts to process the original BODex files and insert their information into MySQL.
 - Full database import: Processed all 9,552 assigned grasp files containing 1,359,944 grasp records. The final import loaded 1,357,702 new grasps and skipped 2,242 previously imported grasps to prevent duplicates.
-- Data validation: Implemented checks for finite configuration values, quaternion normalization, squeeze configuration consistency, robotic hand joint limits, and source scene path consistency. The final import identified 3,549 additional joint-limit failures; these grasps were retained and the failures recorded rather than removing the records.
+- Data validation: Implemented checks for finite configuration values, quaternion normalization, squeeze configuration consistency, robotic hand joint limits, and source scene path consistency.
 - Database integrity: Developed SQL validation queries to check table counts, duplicate records, configuration dimensions, primary and foreign key references, metric values, physical properties, split assignments, and source file checksums.
 - SQL research queries: Implemented the required Queries A–H and eight additional research queries (I–P).
 - Database views: Created v_grasp_details and v_validity_summary to simplify access to grasp information and validity outcomes.
@@ -65,7 +65,7 @@ The schema is normalized to third normal form by storing dataset, metric, hand, 
 
 The schema uses surrigate keys internally while keeping natural keys for provenance and export. 
 - Object: natural key is (dataset_code, source_object_id). Each object has exactly one split, which grasps inherit rather than repeat.
-- Grasp: references one object and one gripper. It is unique on (object_id, source_grasp_id) and on (source_asset_id, source_row_index). The source_grasp_id repeats across objects, so uniqueness is enforced per object (flag this discrepancy with the instructor).
+- Grasp: references one object and one gripper. It is unique on (object_id, source_grasp_id) and on (source_asset_id, source_row_index). The source_grasp_id repeats across objects, so uniqueness is enforced per object.
 - Grasp configuration: composite primary key (grasp_id, stage), with exactly three stages per grasp. The joint vector is stored as JSON, and values use DOUBLE.
 - Physical property: keyed by (object_id, source_variant_id, property_name). Missing values are NULL with set_by_protocol, never zero.
 - Asset: normalized file paths and checksums, referenced by internal FKs. Joins rebuild the file and mesh paths for exports. BODex scene configurations are NPY assets, not rows in scenes.
@@ -114,9 +114,6 @@ verify_exports.py checks the exported CSV row counts, column counts, and malform
   check. Allegro and Shadow had no failures. These grasps were kept and
   flagged in `grasp_validity_flags` rather than deleted, and their original
   BODex metrics were not changed.
-- The import reported 3,549 newly identified joint-limit failures instead of
-  3,551. The difference of 2 is likely from grasps that were already loaded
-  in an earlier test import and skipped as duplicates.
 - `ingest_runs_export.csv` has 9,566 rows for 9,552 source files because of
   extra runs from earlier test imports.
 
@@ -127,7 +124,6 @@ verify_exports.py checks the exported CSV row counts, column counts, and malform
 - When running our program, we faced the issue with loading everything in. The full build was not runnable because it needs about 30 GB of disk space, which none of our team members had access to.
 - Source Metric Limitations: BODex contains only positive grasps that passed the original simulation, and its source metric, bodex_sim_pass_6dir, records that pass. Because failed attempts are missing, the metric cannot be used to calculate a grasp success rate or to compare success between robotic hands.
 - Physical Property Availability: The source data provides object scale but not mass, density or friction. The database stores these missing values as NULL with a controlled value state instead of inventing measurements.
-- 
 
 ## Actual SQL Findings
 
