@@ -2,10 +2,7 @@
 
 USE cs430_team3;
 
--- ==========================================
 -- QUERY A: Dataset object and grasp counts
--- ==========================================
-
 SELECT
     d.dataset_code,
     COUNT(DISTINCT o.object_id) AS total_objects,
@@ -18,10 +15,7 @@ LEFT JOIN grasps g
 GROUP BY d.dataset_code;
 
 
--- ==========================================
 -- QUERY B: Dataset, object, gripper and grasp
--- ==========================================
-
 SELECT
     d.dataset_code,
     d.source_version,
@@ -39,10 +33,7 @@ JOIN grippers h
 LIMIT 100;
 
 
--- ==========================================
 -- QUERY C: Original object and configurations
--- ==========================================
-
 SELECT
     o.source_object_id,
     g.source_grasp_id,
@@ -69,10 +60,7 @@ WHERE o.source_object_id =
 ORDER BY g.grasp_id, c.stage;
 
 
--- ==========================================
 -- QUERY D: Source metric aggregation
--- ==========================================
-
 SELECT
     m.metric_name,
     COUNT(*) AS metric_records,
@@ -87,10 +75,7 @@ GROUP BY m.metric_name;
 -- The average is not an overall success rate.
 
 
--- ==========================================
 -- QUERY E: Missing information
--- ==========================================
-
 SELECT
     property_name,
     value_state,
@@ -111,10 +96,7 @@ WHERE pose_from_frame IS NULL
    OR translation_unit = '';
 
 
--- ==========================================
 -- QUERY F: Database integrity
--- ==========================================
-
 -- Duplicate source grasp identifiers
 SELECT
     object_id,
@@ -142,10 +124,7 @@ GROUP BY g.grasp_id
 HAVING COUNT(c.stage) <> 3;
 
 
--- ==========================================
 -- QUERY G: Validity outcomes
--- ==========================================
-
 SELECT
     check_code,
     passed,
@@ -165,10 +144,9 @@ ORDER BY check_code, passed;
 
 -- QUERY H: Required research exports from the generated file 
 
--- ==================================
--- Export 1: export_manifest.csv
--- ==================================
+-- This section was stated in documention to be put into 2 different files that accomplish the same task
 
+-- Export 1: export_manifest.csv
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
@@ -217,10 +195,7 @@ SELECT
             ON o.object_id = s.object_id
         WHERE o.dataset_code = 'bodex';
 
--- ==================================
 -- Export 2: object_properties_export.csv
--- ==================================
-
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
@@ -245,10 +220,7 @@ SELECT
             ON p.source_asset_id = a.asset_id
         WHERE o.dataset_code = 'bodex';
 
--- ==================================
 -- Export 3: scene_links_export.csv
--- ==================================
-
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
@@ -268,10 +240,7 @@ SELECT
             ON s.dataset_code = d.dataset_code
         WHERE d.dataset_code = 'bodex';
 
--- ==================================
 -- Export 4: grasp_validity_export.csv
--- ==================================
-
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
@@ -299,10 +268,7 @@ SELECT
             ON v.scene_id = s.scene_id
         WHERE o.dataset_code = 'bodex';
 
--- ==================================
 -- Export 5: ingest_runs_export.csv
--- ==================================
-
 SELECT
             r.ingest_run_id,
             r.script_name,
@@ -324,10 +290,7 @@ SELECT
             ON f.asset_id = a.asset_id
         WHERE a.dataset_code = 'bodex';
 
--- ==================================
 -- Export 6: grasp_configurations_export.csv
--- ==================================
-
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
@@ -356,13 +319,7 @@ SELECT
             ON g.source_asset_id = a.asset_id
         WHERE o.dataset_code = 'bodex';
 
-
-
-
--- ==========================================
 -- QUERY I: Grasps by robotic hand
--- ==========================================
-
 SELECT
     h.gripper_name,
     COUNT(*) AS total_grasps
@@ -373,10 +330,7 @@ GROUP BY h.gripper_name
 ORDER BY total_grasps DESC;
 
 
--- ==========================================
 -- QUERY J: Grasps by scale
--- ==========================================
-
 SELECT
     p.value AS object_scale,
     COUNT(*) AS total_grasps
@@ -389,10 +343,7 @@ GROUP BY p.value
 ORDER BY p.value;
 
 
--- ==========================================
 -- QUERY K: Primary split distribution
--- ==========================================
-
 SELECT
     s.split,
     COUNT(DISTINCT s.object_id) AS total_objects,
@@ -403,10 +354,7 @@ LEFT JOIN grasps g
 GROUP BY s.split;
 
 
--- ==========================================
 -- QUERY L: Objects with the most grasps
--- ==========================================
-
 SELECT
     o.source_object_id,
     o.category,
@@ -419,10 +367,7 @@ ORDER BY total_grasps DESC
 LIMIT 20;
 
 
--- ==========================================
 -- QUERY M: LEAP joint-limit violations
--- ==========================================
-
 SELECT
     o.source_object_id,
     g.source_variant_id,
@@ -440,10 +385,7 @@ GROUP BY o.source_object_id, g.source_variant_id
 ORDER BY failed_joint_checks DESC;
 
 
--- ==========================================
 -- QUERY N: Hand and scale combinations
--- ==========================================
-
 SELECT
     g.gripper_id,
     p.value AS object_scale,
@@ -457,10 +399,7 @@ GROUP BY g.gripper_id, p.value
 ORDER BY g.gripper_id, p.value;
 
 
--- ==========================================
 -- QUERY O: Primary vs official splits
--- ==========================================
-
 SELECT
     split,
     source_official_split,
@@ -469,10 +408,7 @@ FROM split_assignments
 GROUP BY split, source_official_split;
 
 
--- ==========================================
 -- QUERY P: Source file provenance
--- ==========================================
-
 SELECT
     asset_kind,
     COUNT(*) AS total_files,
@@ -482,10 +418,7 @@ FROM asset_files
 GROUP BY asset_kind;
 
 
--- ==========================================
 -- VIEW 1: Grasp research details
--- ==========================================
-
 CREATE OR REPLACE VIEW v_grasp_details AS
 SELECT
     g.grasp_id,
@@ -508,10 +441,7 @@ JOIN grasp_metrics m
     ON g.grasp_id = m.grasp_id;
 
 
--- ==========================================
 -- VIEW 2: Validity summary by robotic hand
--- ==========================================
-
 CREATE OR REPLACE VIEW v_validity_summary AS
 SELECT
     g.gripper_id,
@@ -525,4 +455,3 @@ GROUP BY
     g.gripper_id,
     v.check_code,
     v.passed;
-
