@@ -144,9 +144,19 @@ Sources: project PDF sections 5, 12, 13, 14, 16; https://github.com/JYChen18/Dex
 | `group_report.md` | Report of research background, data, and database system. |
 | `group_contribution.md` | What each member did for this project. |
 
+### `Additional References/` (Extra files for validation testing results)
+
+| File | Description |
+|------|-------------|
+| `database_validation_results.txt` | Initial population of the database (successful). |
+| `export_verification_results.txt` | Results from checking the 6 cvs export files (successful). |
+| `float32_validation_results.txt` | Making sure precision is held across the team allocation dataset and the original dataset (successful). |
+| `foreign_key_validation_results.txt` | Checking the foreign exist and is normalized correctly (successful). |
+| `reproduction_results.txt` | Initial project set up to show reproducibly (limitations). |
+
 ### Generated export files
 
-These are produced by `etl/export_data.py`.
+These are produced by `etl/export_data.py`. Can be found in our submission on Brightspace. 
 
 | File | Description |
 |------|-------------|
@@ -156,4 +166,6 @@ These are produced by `etl/export_data.py`.
 | `grasp_validity_export.csv` | Individual validity check outcomes for each grasp. |
 | `ingest_runs_export.csv` | Import history, source checksums, parsed and loaded counts, and validation summaries. |
 | `grasp_configurations_export.csv` | Pregrasp, grasp and squeeze configurations, including translations, quaternions and joint values. |
+
+
 
