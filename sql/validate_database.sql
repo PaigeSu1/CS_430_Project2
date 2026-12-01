@@ -1,18 +1,9 @@
 -- verfiy the imported database
-
-
 USE cs430_team3;
 
--- ==================================================
--- CS 430 FINAL PROJECT - TEAM 3
 -- BODex Database Validation
--- ==================================================
 
-
--- ==================================================
 -- VALIDATION 1: Verify expected table counts
--- ==================================================
-
 SELECT
     table_name,
     expected_count,
@@ -83,10 +74,7 @@ FROM (
 ) AS table_validation;
 
 
--- ==================================================
 -- VALIDATION 2: Verify grasp counts by robotic hand
--- ==================================================
-
 SELECT
     gripper_id,
     COUNT(*) AS actual_grasps,
@@ -109,10 +97,8 @@ FROM grasps
 GROUP BY gripper_id;
 
 
--- ==================================================
 -- VALIDATION 3: Check duplicate object identifiers
 -- Expected: zero duplicate groups
--- ==================================================
 
 SELECT COUNT(*) AS duplicate_object_groups
 FROM (
@@ -123,11 +109,8 @@ FROM (
 ) AS duplicates;
 
 
--- ==================================================
 -- VALIDATION 4: Check duplicate grasp identifiers
 -- Expected: zero duplicate groups
--- ==================================================
-
 SELECT COUNT(*) AS duplicate_grasp_groups
 FROM (
     SELECT object_id, source_grasp_id
@@ -137,11 +120,8 @@ FROM (
 ) AS duplicates;
 
 
--- ==================================================
 -- VALIDATION 5: Check duplicate source file rows
 -- Expected: zero duplicate groups
--- ==================================================
-
 SELECT COUNT(*) AS duplicate_source_rows
 FROM (
     SELECT source_asset_id, source_row_index
@@ -151,12 +131,9 @@ FROM (
 ) AS duplicates;
 
 
--- ==================================================
 -- VALIDATION 6: Check configuration stages
 -- Every grasp must contain exactly three stages.
 -- Expected: zero incorrect grasps
--- ==================================================
-
 SELECT COUNT(*) AS incorrect_stage_counts
 FROM (
     SELECT g.grasp_id
@@ -168,10 +145,7 @@ FROM (
 ) AS incorrect_stages;
 
 
--- ==================================================
 -- VALIDATION 7: Verify configuration stage totals
--- ==================================================
-
 SELECT
     stage,
     COUNT(*) AS total_configurations
@@ -179,13 +153,10 @@ FROM grasp_configurations
 GROUP BY stage;
 
 
--- ==================================================
 -- VALIDATION 8: Verify joint dimensions
 -- Shadow = 22 joints
 -- Allegro and LEAP = 16 joints
 -- Expected: zero incorrect configurations
--- ==================================================
-
 SELECT COUNT(*) AS incorrect_joint_dimensions
 FROM grasp_configurations c
 JOIN grasps g
@@ -207,11 +178,8 @@ WHERE
     );
 
 
--- ==================================================
 -- VALIDATION 9: Verify one metric per grasp
 -- Expected: zero incorrect metric counts
--- ==================================================
-
 SELECT COUNT(*) AS incorrect_metric_counts
 FROM (
     SELECT g.grasp_id
@@ -223,10 +191,8 @@ FROM (
 ) AS incorrect_metrics;
 
 
--- ==================================================
 -- VALIDATION 10: Verify original BODex metric
 -- Expected: zero incorrect metric values
--- ==================================================
 
 SELECT COUNT(*) AS incorrect_metric_values
 FROM grasp_metrics
@@ -236,11 +202,8 @@ WHERE metric_name <> 'bodex_sim_pass_6dir'
    OR value_state <> 'present';
 
 
--- ==================================================
 -- VALIDATION 11: Verify five flags per grasp
 -- Expected: zero incorrect validity counts
--- ==================================================
-
 SELECT COUNT(*) AS incorrect_validity_counts
 FROM (
     SELECT g.grasp_id
@@ -253,10 +216,7 @@ FROM (
 ) AS incorrect_flags;
 
 
--- ==================================================
 -- VALIDATION 12: Summarize all validity checks
--- ==================================================
-
 SELECT
     check_code,
     COUNT(*) AS total_checks,
@@ -269,10 +229,7 @@ GROUP BY check_code
 ORDER BY check_code;
 
 
--- ==================================================
 -- VALIDATION 13: Joint-limit failures by hand
--- ==================================================
-
 SELECT
     g.gripper_id,
     COUNT(*) AS total_checks,
@@ -288,11 +245,8 @@ WHERE v.check_code =
 GROUP BY g.gripper_id;
 
 
--- ==================================================
 -- VALIDATION 14: Total joint-limit failures
 -- Expected from previous source validation: 3551
--- ==================================================
-
 SELECT
     COUNT(*) AS total_joint_limit_failures
 FROM grasp_validity_flags
@@ -301,11 +255,8 @@ WHERE check_code =
 AND passed = 0;
 
 
--- ==================================================
 -- VALIDATION 15: Failures by ingest run
 -- Explains differences between sample and full import.
--- ==================================================
-
 SELECT
     v.ingest_run_id,
     COUNT(*) AS joint_limit_failures
@@ -316,10 +267,7 @@ AND v.passed = 0
 GROUP BY v.ingest_run_id;
 
 
--- ==================================================
 -- VALIDATION 16: Verify primary split assignments
--- ==================================================
-
 SELECT
     split,
     COUNT(*) AS actual_objects,
@@ -332,11 +280,8 @@ FROM split_assignments
 GROUP BY split;
 
 
--- ==================================================
 -- VALIDATION 17: Check objects without split records
 -- Expected: zero
--- ==================================================
-
 SELECT COUNT(*) AS objects_without_split
 FROM objects o
 LEFT JOIN split_assignments s
@@ -344,10 +289,7 @@ LEFT JOIN split_assignments s
 WHERE s.object_id IS NULL;
 
 
--- ==================================================
 -- VALIDATION 18: Compare official and primary splits
--- ==================================================
-
 SELECT
     split AS primary_split,
     source_official_split,
@@ -356,10 +298,7 @@ FROM split_assignments
 GROUP BY split, source_official_split;
 
 
--- ==================================================
 -- VALIDATION 19: Verify physical property states
--- ==================================================
-
 SELECT
     property_name,
     value_state,
@@ -368,11 +307,8 @@ FROM object_physical_properties
 GROUP BY property_name, value_state;
 
 
--- ==================================================
 -- VALIDATION 20: Check physical property consistency
 -- Expected: zero
--- ==================================================
-
 SELECT COUNT(*) AS incorrect_physical_properties
 FROM object_physical_properties
 WHERE
@@ -395,11 +331,8 @@ WHERE
     );
 
 
--- ==================================================
 -- VALIDATION 21: Verify pose representation
 -- Expected: zero incorrect grasps
--- ==================================================
-
 SELECT COUNT(*) AS incorrect_pose_records
 FROM grasps
 WHERE pose_representation IS NULL
@@ -413,11 +346,8 @@ WHERE pose_representation IS NULL
    OR scene_cfg_asset_id IS NULL;
 
 
--- ==================================================
 -- VALIDATION 22: Verify source asset checksums
 -- Expected: zero missing checksums
--- ==================================================
-
 SELECT COUNT(*) AS missing_source_checksums
 FROM asset_files
 WHERE access_status = 'available'
@@ -426,12 +356,8 @@ AND (
     OR CHAR_LENGTH(sha256) <> 64
 );
 
-
--- ==================================================
 -- VALIDATION 23: Verify grasp ingest references
 -- Expected: zero invalid references
--- ==================================================
-
 SELECT COUNT(*) AS invalid_ingest_references
 FROM grasps g
 LEFT JOIN ingest_runs r
@@ -439,11 +365,8 @@ LEFT JOIN ingest_runs r
 WHERE r.ingest_run_id IS NULL;
 
 
--- ==================================================
 -- VALIDATION 24: Verify source file references
 -- Expected: zero invalid references
--- ==================================================
-
 SELECT COUNT(*) AS invalid_source_references
 FROM grasps g
 LEFT JOIN asset_files a
@@ -451,10 +374,7 @@ LEFT JOIN asset_files a
 WHERE a.asset_id IS NULL;
 
 
--- ==================================================
 -- VALIDATION 25: Verify completed ingest runs
--- ==================================================
-
 SELECT
     ingest_run_id,
     script_name,
@@ -469,21 +389,15 @@ FROM ingest_runs
 ORDER BY started_at_utc;
 
 
--- ==================================================
 -- VALIDATION 26: Verify distinct grasp source files
 -- Expected: 9552
--- ==================================================
-
 SELECT
     COUNT(DISTINCT source_asset_id)
         AS imported_grasp_files
 FROM grasps;
 
 
--- ==================================================
 -- VALIDATION 27: Verify registered asset types
--- ==================================================
-
 SELECT
     asset_kind,
     COUNT(*) AS total_assets,
@@ -492,11 +406,8 @@ FROM asset_files
 GROUP BY asset_kind;
 
 
--- ==================================================
 -- VALIDATION 28: Verify evaluation joint limits
 -- Expected: zero missing limits for each hand
--- ==================================================
-
 SELECT
     gripper_id,
     COUNT(*) AS total_joints,
