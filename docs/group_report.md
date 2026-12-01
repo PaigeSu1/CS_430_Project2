@@ -117,18 +117,22 @@ verify_exports.py checks the exported CSV row counts, column counts, and malform
 - Physical Property Availability: The source data provides object scale but not mass, density or friction. The database stores these missing values as NULL with a controlled value state instead of inventing measurements.
 
 ## Actual SQL Findings
+
 The SQL research queries were developed to examine the distribution, structure, quality, and completeness of the assigned BODex dataset. The normalized database supports research involving robotic hands, object characteristics, grasp configurations, source metrics, validity outcomes, and source file provenance.
 
 **Dataset Coverage and Grasp Distribution**
+
 The assigned BODex dataset contains 796 unique objects, 9,552 grasp source files, and 1,359,944 grasp records. The grasp records are distributed relatively evenly across the three robotic hand models.
 - Allegro: 451,800 grasps
 - LEAP: 454,794 grasps
 - Shadow: 453,350 grasps.
 
 **Grasp Configuration Consistency**
+
 Each source grasp contains three configuration stages: pregrasp, grasp, and squeeze. This produces a total of 4,079,832 grasp configurations. Source validation confirmed that all grasp records passed the squeeze-identity check, demonstrating consistency in the relationship between the three configuration stages.
 
 **Joint-Limit Violations**
+
 One of the most significant data-quality findings was the joint-limit violations within the LEAP robotic hand. A total of 3,551 LEAP grasps failed the joint-limit validation. These grasps represented around 0.7808% of LEAP grasps and 0.2611% of the entire assigned grasp dataset. No joint-limit violations were detected for Allegro or Shadow. 
 
 These records were retained rather than removed from the dataset. The normalized database separates original source metrics from additional validity checks, allowing researchers to identify and filter potentially problematic grasps without altering the original source data.
