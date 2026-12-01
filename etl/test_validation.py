@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import csv
 import numpy as np
@@ -31,21 +30,15 @@ with ALLOCATION.open(
 
 
 # Locate the original file.
-relative_path = selected_row["source_file"].split(
-    "::", 1
-)[1]
+relative_path = selected_row["source_file"].split("::", 1)[1]
 
 source_file = DATA / relative_path
 
 print("Testing file:")
 print(relative_path)
 
-
 # Load the original BODex configurations.
-record = np.load(
-    source_file,
-    allow_pickle=True
-).item()
+record = np.load(source_file, allow_pickle=True).item()
 
 pregrasp = record["pregrasp_qpos"]
 grasp = record["grasp_qpos"]
@@ -58,7 +51,6 @@ connection = connect_to_database()
 cursor = connection.cursor()
 
 try:
-
     cursor.execute("""
         SELECT
             mjcf_lower_rad,
@@ -78,19 +70,12 @@ finally:
 
 # Verify that Shadow has 22 joint definitions.
 if len(limits) != 22:
-    raise ValueError(
-        "Expected 22 Shadow joint definitions."
-    )
+    raise ValueError("Expected 22 Shadow joint definitions.")
 
 lower_limits = np.array(
-    [row[0] for row in limits],
-    dtype=np.float64
-)
+    [row[0] for row in limits], dtype=np.float64)
 
-upper_limits = np.array(
-    [row[1] for row in limits],
-    dtype=np.float64
-)
+upper_limits = np.array([row[1] for row in limits],dtype=np.float64)
 
 
 # Construct the expected original scene path.
@@ -99,8 +84,7 @@ variant = source_file.stem
 
 expected_scene_path = (
     f"assets/object/DGN_2k/scene_cfg/"
-    f"{object_code}/floating/{variant}.npy"
-)
+    f"{object_code}/floating/{variant}.npy")
 
 
 # Test the first grasp in the selected file.
@@ -114,14 +98,10 @@ results = validate_grasp(
     expected_scene_path
 )
 
-
 # Display all five validation outcomes.
 print("\nVALIDATION RESULTS:")
 
 for check, passed in results.items():
-
     status = "PASS" if passed else "FAIL"
-
     print(f"{check}: {status}")
-
 print("\nValidation test completed.")
