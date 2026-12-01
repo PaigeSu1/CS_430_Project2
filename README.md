@@ -4,9 +4,9 @@ This package implements the 20 logical tables from the project instructions, sha
 
 ## Index for Final Project Submission
 
-[`team3_cs430_final/`](https://github.com/PaigeSu1/CS_430_Project2/blob/main/README.md)
-* [README.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/README.md)
-* [requirements.txt](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/requirements.txt)
+[`team3_cs430_final/`](https://github.com/PaigeSu1/CS_430_Project2/tree/main)
+* [README.md](https://github.com/PaigeSu1/CS_430_Project2/blob/main/README.md)
+* [requirements.txt](https://github.com/PaigeSu1/CS_430_Project2/blob/main/requirements.txt)
 * [config.example.env](https://github.com/PaigeSu1/CS_430_Project2/blob/Submission/.gitignore) *(tracked via `.gitignore` on `Submission` branch; see `etl/db_connection.py`)*
 * [`allocation/`](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/team_3.csv) *(stored at repository root as `team_3.csv`)*
   * [team_3.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/team_3.csv)
