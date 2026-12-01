@@ -1,0 +1,53 @@
+stage,check,expected,actual,status,file
+Before ETL,Allocated grasp files,9552,9552,Pass,team_3.csv; BODex_FILE_SIZES.txt
+Before ETL,Required mesh files,796,796,Pass,team_3.csv; BODex_FILE_SIZES.txt
+Before ETL,Files per hand,3184 each,3184 each,Pass,validate_bodex.py
+Before ETL,Duplicate allocation paths,0,0,Pass,team_3.csv
+Before ETL,Duplicate extracted paths,0,0,Pass,BODex_FILE_SIZES.txt
+Before ETL,Empty files,0,0,Pass,BODex_FILE_SIZES.txt
+Before ETL,Differences between checksum and size file lists,0,0,Pass,BODex_SHA256SUMS.txt; BODex_FILE_SIZES.txt
+Before ETL,Archive checksums and sizes,4 archives,,Pending,
+Before ETL,Evaluation joint limits,54,54,Pass,verified_evaluation_limits.sql
+Before ETL,Grasp files checked,9552,9552,Pass,validate_bodex.py
+Before ETL,Source grasps,1359944,1359944,Pass,validate_bodex.py
+Before ETL,Allegro configuration count,1355400,1355400,Pass,validate_bodex.py
+Before ETL,Allegro joint-limit failures,Report actual count,0,Pass,validate_bodex.py
+Before ETL,Allegro squeeze-identity failures,0,0,Pass,validate_bodex.py
+Before ETL,LEAP configuration count,1364382,1364382,Pass,validate_bodex.py
+Before ETL,LEAP joint-limit failures,Report actual count,3551,Pass,validate_bodex.py
+Before ETL,LEAP squeeze-identity failures,0,0,Pass,validate_bodex.py
+Before ETL,Shadow configuration count,1360050,1360050,Pass,validate_bodex.py
+Before ETL,Shadow joint-limit failures,Report actual count,0,Pass,validate_bodex.py
+Before ETL,Shadow squeeze-identity failures,0,0,Pass,validate_bodex.py
+After ETL,Files selected for ETL,9552,9552,Pass,team_3.csv
+After ETL,Grasps parsed during ETL,1359944 unique grasps,1359944 reported,Pass,database_validation_results.txt
+After ETL,Loaded source objects,796,796,Pass,database_validation_results.txt
+After ETL,Loaded source files,9552,9552 reported,Pass,database_validation_results.txt
+After ETL,Loaded grasps,1359944,1359944,Pass,database_validation_results.txt
+After ETL,Rejected grasps,Report actual count,,Count not supplied,
+After ETL,Configuration count,4079832,4079832,Pass,database_validation_results.txt
+After ETL,Joint-limit flags,Verify per hand,Pass reported by team; exact results not supplied,Pass,database_validation_results.txt
+After ETL,Squeeze-identity flags,Near-zero failure rate,Pass reported by team; exact results not supplied,Pass,database_validation_results.txt
+After ETL,Float32 round-trip,0 mismatches or missing stages,0 mismatches; 45 of 45 stages passed (15 source files),Pass,float32_validation_results.txt
+After ETL,Foreign key and orphan checks,0,Pass reported by team; exact counts not supplied,Pass,foreign_key_validation_results.txt; database_validation_results.txt
+After ETL,Duplicate natural keys,0,0,Pass,database_validation_results.txt
+After ETL,Export row counts,All six exports,6 of 6 passed structural checks,Pass,export_verification_results.txt
+After ETL,Asset files,13532,13532,Pass,database_validation_results.txt
+After ETL,Allegro grasps,451800,451800,Pass,database_validation_results.txt
+After ETL,LEAP grasps,454794,454794,Pass,database_validation_results.txt
+After ETL,Shadow grasps,453350,453350,Pass,database_validation_results.txt
+After ETL,Incorrect configuration stage counts,0,0,Pass,database_validation_results.txt
+After ETL,Duplicate source rows,0,0,Pass,database_validation_results.txt
+After ETL,Grasp metrics,1359944,1359944,Pass,database_validation_results.txt
+After ETL,Validity flags,6799720,6799720,Pass,database_validation_results.txt
+After ETL,Split assignments,796,796,Pass,database_validation_results.txt
+After ETL,Object physical properties,12736,12736,Pass,database_validation_results.txt
+After ETL,Pregrasp configurations,1359944,1359944,Pass,database_validation_results.txt
+After ETL,Grasp configurations (grasp stage),1359944,1359944,Pass,database_validation_results.txt
+After ETL,Squeeze configurations,1359944,1359944,Pass,database_validation_results.txt
+After ETL,export_manifest.csv row count,1359944,1359944,Pass,export_verification_results.txt
+After ETL,object_properties_export.csv row count,12736,12736,Pass,export_verification_results.txt
+After ETL,scene_links_export.csv row count,0,0,Pass,export_verification_results.txt
+After ETL,grasp_validity_export.csv row count,6799720,6799720,Pass,export_verification_results.txt
+After ETL,ingest_runs_export.csv row count,Not specified,9566,Pass,export_verification_results.txt
+After ETL,grasp_configurations_export.csv row count,4079832,4079832,Pass,export_verification_results.txt
