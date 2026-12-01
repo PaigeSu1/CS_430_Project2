@@ -2,6 +2,38 @@
 
 This package implements the 20 logical tables from the project instructions, shared contract v1.1. It is a Team 3 implementation, not the instructor's original reference DDL. It does not import the dataset. The BODex data has been imported through the ETL pipeline, and the project implementation and documentation are complete. The ERD is included in the project documentation. Keep the prepared data/ and prep/ directories unchanged.
 
+## Index for Final Project Submission
+
+[`team3_cs430_final/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1)
+* [README.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/README.md)
+* [requirements.txt](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/requirements.txt)
+* [config.example.env](https://github.com/PaigeSu1/CS_430_Project2/blob/Submission/.gitignore) *(tracked via `.gitignore` on `Submission` branch; see `etl/db_connection.py`)*
+* [`allocation/`](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/team_3.csv) *(stored at repository root as `team_3.csv`)*
+  * [team_3.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/team_3.csv)
+* [`schema/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1/schema)
+  * [schema.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/schema/schema.sql)
+  * [seed_reference_data.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/schema/seed_reference_data.sql)
+* [`etl/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1/etl)
+* [`sql/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1/sql)
+  * [queries.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/sql/queries.sql)
+* [`docs/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1/docs)
+  * [erd.pdf](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/ER_Diagram.pdf)
+  * [group_report.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/group_report.md)
+  * [validation_report.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/validation_report.md)
+  * [GROUP_CONTRIBUTIONS.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/group_contribution.md)
+  * [SOURCE_INVENTORY.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/SOURCE%20INVENTORY%20.csv)
+  * [DATA_DICTIONARY.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/DATA_DICTIONARY.csv)
+  * [VALIDATION_LOG.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/VALIDATION_LOG.csv)
+* [`exports/`](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf) *(stored in the `exports` folder in Google Drive)*
+  * [export_manifest.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
+  * [object_properties_export.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
+  * [scene_links_export.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
+  * [grasp_validity_export.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
+  * [ingest_runs_export.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
+  * [grasp_configurations_export.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
+
+
+      
 ## Create and inspect the database
 
 Use MySQL 8.0.29+ or 8.4. In MySQL Workbench, connect to your running MySQL server, open and execute each script in order:
