@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import csv
 
@@ -23,33 +22,23 @@ print("TEAM 3 BODEX EXPORT VERIFICATION")
 print("=" * 60)
 
 for filename, expected in EXPECTED.items():
-
     expected_columns, expected_rows = expected
-
     path = EXPORTS / filename
-
     print("\nChecking:", filename)
 
     if not path.is_file():
 
         print("FAIL: File is missing.")
-
         all_passed = False
-
         continue
 
     incorrect_rows = 0
     row_count = 0
 
-    with path.open(
-        encoding="utf-8",
-        newline=""
-    ) as file:
+    with path.open(encoding="utf-8", newline="") as file:
 
         reader = csv.reader(file)
-
         header = next(reader, [])
-
         actual_columns = len(header)
 
         for row in reader:
@@ -60,9 +49,7 @@ for filename, expected in EXPECTED.items():
 
                 incorrect_rows += 1
 
-    columns_passed = (
-        actual_columns == expected_columns
-    )
+    columns_passed = ( actual_columns == expected_columns )
 
     rows_passed = (
         expected_rows is None
@@ -95,17 +82,12 @@ for filename, expected in EXPECTED.items():
     )
 
     if not file_passed:
-
         all_passed = False
 
 print("\n" + "=" * 60)
 
 if all_passed:
-
     print("All six exports passed structural verification.")
-
 else:
-
     print("One or more exports failed verification.")
-
     raise SystemExit(1)
