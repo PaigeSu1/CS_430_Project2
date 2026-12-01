@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import csv
 import numpy as np
@@ -48,7 +47,6 @@ with ALLOCATION.open(
     reader = csv.DictReader(file)
 
     for row in reader:
-
         source_file = row["source_file"]
 
         if "bodex_shadow" not in source_file:
@@ -67,22 +65,15 @@ with ALLOCATION.open(
 
 # Verify that a source file was found.
 if sample_file is None:
-    raise FileNotFoundError(
-        "No assigned Shadow grasp files found."
-    )
-
+    raise FileNotFoundError("No assigned Shadow grasp files found.")
 
 # Display the selected original source file.
 print("\nSOURCE FILE:")
 print(sample_file.relative_to(ROOT))
 
 
-# Load the trusted course research data.
-record = np.load(
-    sample_file,
-    allow_pickle=True
-).item()
-
+# Load the course research data.
+record = np.load(sample_file, allow_pickle=True).item()
 
 # Display all available original fields.
 print("\nAVAILABLE DATA FIELDS:")
@@ -90,13 +81,8 @@ print("\nAVAILABLE DATA FIELDS:")
 for key in record:
     print(key)
 
-
 # Inspect the three grasp configuration stages.
-for stage in [
-    "pregrasp_qpos",
-    "grasp_qpos",
-    "squeeze_qpos"
-]:
+for stage in ["pregrasp_qpos","grasp_qpos","squeeze_qpos"]:
 
     values = np.asarray(record[stage])
 
@@ -104,23 +90,15 @@ for stage in [
     print("Array shape:", values.shape)
 
     if len(values) > 0:
-
         first_grasp = values[0]
-
         print("First grasp:", first_grasp)
-
         print("Position:", first_grasp[:3])
-
         print("Quaternion:", first_grasp[3:7])
-
         print("Joint values:", first_grasp[7:])
-
         print("Number of joints:", len(first_grasp[7:]))
-
 
 # Display the original scene path.
 print("\nSCENE PATH:")
 print(record.get("scene_path"))
-
 
 print("\nInspection completed successfully.")
