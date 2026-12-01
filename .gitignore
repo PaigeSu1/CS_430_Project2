@@ -1,0 +1,66 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Database credentials and local configuration
+.env
+.env.*
+!.env.example
+!config.example.env
+config.env
+
+# Downloaded and extracted BODex data
+/data/
+/downloads/
+/archives/
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+
+# Generated preparation and export directories
+/prep/
+/exports/
+
+# Database backups and temporary files
+*.sql.bak
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files and runtime logs
+*.tmp
+*.temp
+*.log
+*.bak
+
+# IDE and editor settings
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python build and distribution files
+build/
+dist/
+*.egg-info/
