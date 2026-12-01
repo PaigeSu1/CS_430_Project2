@@ -1,12 +1,12 @@
 
 """
-CS 430 Final Project - Team 3 BODex
-Automated Project Rebuild
-
 Recreates the database and research exports using
 the original BODex source data and existing project scripts.
 
 Run from a fresh environment and empty database.
+
+This had limiations on working with a machine with limited space
+limiations about the recreation of the database have been noted in proper documentation
 """
 
 from pathlib import Path
@@ -30,10 +30,7 @@ from prepare_team3_v2 import (
 )
 
 
-# ==================================================
-# 1. PROJECT SETTINGS
-# ==================================================
-
+# Set up the inital project setting for reload
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 EXPORTS = ROOT / "exports"
@@ -46,29 +43,20 @@ EXPORTS.mkdir(exist_ok=True)
 LOG = DOCS / "reproduction_results.txt"
 
 
-# ==================================================
-# 2. REPRODUCTION LOGGING
-# ==================================================
-
+# Make a log of everything that happens and reutrn results back to user
 def log(message):
     """Display and save rebuilding progress."""
 
-    timestamp = datetime.now().isoformat(
-        timespec="seconds"
-    )
+    timestamp = datetime.now().isoformat(timespec="seconds")
 
     entry = f"[{timestamp}] {message}"
-
     print(entry, flush=True)
 
     with LOG.open("a", encoding="utf-8") as file:
         file.write(entry + "\n")
 
 
-# ==================================================
-# 3. CHECK REQUIRED PROJECT FILES
-# ==================================================
-
+# check the required files that are needed for the project. 
 def check_project_files():
 
     log("Checking required project files.")
@@ -134,10 +122,7 @@ def check_project_files():
             raise RuntimeError("Insufficient storage.")
 
 
-# ==================================================
-# 4. DOWNLOAD AND VERIFY ORIGINAL SOURCE ARCHIVES
-# ==================================================
-
+# Download the oringal sources that are needed for the project
 def download_sources():
 
     log("Checking original BODex source archives.")
@@ -190,14 +175,10 @@ def download_sources():
             actual_hash = sha256_file(temporary_path)
 
             if actual_size != expected_size:
-                raise ValueError(
-                    f"Incorrect archive size: {filename}"
-                )
+                raise ValueError(f"Incorrect archive size: {filename}")
 
             if actual_hash != expected_hash:
-                raise ValueError(
-                    f"SHA-256 mismatch: {filename}"
-                )
+                raise ValueError(f"SHA-256 mismatch: {filename}")
 
             temporary_path.replace(path)
 
@@ -210,10 +191,7 @@ def download_sources():
     log("All four original archives verified.")
 
 
-# ==================================================
-# 5. EXECUTE EXISTING PYTHON PROGRAMS
-# ==================================================
-
+# function to help excute all the python scripts to remake the project. 
 def run_python(filename, *arguments):
 
     log(f"Running {filename}")
@@ -226,10 +204,7 @@ def run_python(filename, *arguments):
 
     # Inherit the terminal so scripts can securely
     # prompt for MySQL credentials.
-    result = subprocess.run(
-        command,
-        cwd=ROOT
-    )
+    result = subprocess.run(command,cwd=ROOT)
 
     if result.returncode != 0:
         raise RuntimeError(
@@ -240,15 +215,10 @@ def run_python(filename, *arguments):
     log(f"{filename}: Completed successfully")
 
 
-# ==================================================
-# 6. CONNECT TO MYSQL SERVER
-# ==================================================
-
+# Connect to mysql server 
 def connect_to_server():
 
-    username = input(
-        "MySQL username [root]: "
-    ).strip()
+    username = input("MySQL username [root]: ").strip()
 
     if not username:
         username = "root"
@@ -269,10 +239,7 @@ def connect_to_server():
     return connection
 
 
-# ==================================================
-# 7. PROTECT EXISTING DATABASES
-# ==================================================
-
+# Make sure databases already made are not wiped and are protected from project creation. 
 def check_empty_database(connection):
 
     cursor = connection.cursor()
@@ -300,73 +267,48 @@ def check_empty_database(connection):
         cursor.close()
 
 
-# ==================================================
-# 8. EXECUTE SQL SCRIPT FILES
-# ==================================================
-
+# excute all sql scripte files and load into the program 
 def run_sql(connection, filename):
 
     path = ROOT / filename
-
     log(f"Executing {filename}")
-
     sql_text = path.read_text(encoding="utf-8-sig")
-
     cursor = connection.cursor()
 
     try:
         # mysql-connector-python 9.2+ supports
         # multiple statements in one execute call.
         cursor.execute(sql_text)
-
         while True:
-
             if cursor.with_rows:
-
                 columns = cursor.column_names
                 log("Columns: " + ", ".join(columns))
 
                 # Stream results rather than loading
                 # all rows into memory.
                 row_count = 0
-
                 while True:
-
                     rows = cursor.fetchmany(1000)
-
                     if not rows:
                         break
-
                     for row in rows:
-
                         if row_count < 20:
                             log(str(row))
-
                         row_count += 1
-
                 log(f"Result rows: {row_count}")
-
             if not cursor.nextset():
                 break
-
         connection.commit()
-
         log(f"{filename}: Completed successfully")
-
     except Exception:
-
         connection.rollback()
         raise
 
     finally:
-
         cursor.close()
 
 
-# ==================================================
-# 9. CREATE DATABASE AND REFERENCE TABLES
-# ==================================================
-
+# Create Database and the refeernces table populate it 
 def create_database(connection):
 
     log("Creating database and reference tables.")
@@ -384,10 +326,7 @@ def create_database(connection):
     log("Database setup completed.")
 
 
-# ==================================================
-# 10. VERIFY FINAL DATABASE COUNTS
-# ==================================================
-
+# Verify that all counts in the database and files loaed in are correct. 
 def verify_database(connection):
 
     log("Verifying final database record counts.")
@@ -409,23 +348,16 @@ def verify_database(connection):
     cursor = connection.cursor()
 
     try:
-
         cursor.execute("USE cs430_team3")
 
         for table, expected in expected_counts.items():
-
-            cursor.execute(
-                f"SELECT COUNT(*) FROM `{table}`"
-            )
-
+            cursor.execute( f"SELECT COUNT(*) FROM `{table}`")
             actual = cursor.fetchone()[0]
 
             if actual != expected:
-
                 raise ValueError(
                     f"{table}: Expected {expected}, "
-                    f"found {actual}"
-                )
+                    f"found {actual}")
 
             log(f"{table}: {actual:,} records - PASS")
 
@@ -440,10 +372,7 @@ def verify_database(connection):
         table_count = cursor.fetchone()[0]
 
         if table_count != 20:
-            raise ValueError(
-                f"Expected 20 tables, found {table_count}"
-            )
-
+            raise ValueError(f"Expected 20 tables, found {table_count}")
         log("Database table count: 20 - PASS")
 
         # Verify both required database views.
@@ -475,9 +404,7 @@ def verify_database(connection):
         invalid_checksums = cursor.fetchone()[0]
 
         if invalid_checksums != 0:
-            raise ValueError(
-                "Missing or malformed source checksums."
-            )
+            raise ValueError("Missing or malformed source checksums.")
 
         log("Stored checksum format: PASS")
 
@@ -494,14 +421,9 @@ def verify_database(connection):
         log("Database count verification completed.")
 
     finally:
-
         cursor.close()
 
-
-# ==================================================
-# 11. GENERATE EXPORT CHECKSUMS
-# ==================================================
-
+# Generate the export checksums data 
 def generate_export_checksums():
 
     filenames = [
@@ -530,9 +452,7 @@ def generate_export_checksums():
         ])
 
         for filename in filenames:
-
             path = EXPORTS / filename
-
             if not path.is_file():
                 raise FileNotFoundError(filename)
 
@@ -545,18 +465,13 @@ def generate_export_checksums():
             ])
 
             log(f"Export checksum recorded: {filename}")
-
     log("All six export checksums generated.")
 
 
-# ==================================================
-# 12. MAIN REBUILD PROGRAM
-# ==================================================
-
+# Main that is used to help rebuild this project for recreation 
 def main():
 
     LOG.write_text("", encoding="utf-8")
-
     connection = None
 
     try:
@@ -627,16 +542,12 @@ def main():
         log("Manual research query review still required.")
 
     except (Exception, KeyboardInterrupt) as error:
-
         log(f"REBUILD FAILED OR INTERRUPTED: {error}")
-
         sys.exit(1)
 
     finally:
-
         if connection is not None:
             connection.close()
-
 
 if __name__ == "__main__":
     main()
