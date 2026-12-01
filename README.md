@@ -3,7 +3,9 @@
 This package implements the 20 logical tables from the project instructions, shared contract v1.1. It is a Team 3 implementation, not the instructor's original reference DDL. It does not import the dataset. Keep the prepared `data/` and `prep/` directories unchanged. The ERD is deferred.
 
 ## Index for Final Project Submission
+
 team3_cs430_final/
+
   README.md
   requirements.txt
   config.example.env
