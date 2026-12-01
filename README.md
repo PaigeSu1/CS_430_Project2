@@ -4,59 +4,44 @@ This package implements the 20 logical tables from the project instructions, sha
 
 ## Index for Final Project Submission
 
-team3_cs430_final/
-
-  README.md
-  
-  requirements.txt
-  
-  config.example.env
-  
-  allocation/
-    
-    team_3.csv
-  
-  schema/
-  
-    schema.sql
-    
-    Seed_reference_data.sql- needs to be looked at; confusing at the moment 
-  
-  etl/
-  
-    sql/
-    
-      queries.sql
-    
-    docs/
-    
-      erd.pdf
-      
-      group_report.md
-      
-      validation_report.md
-      
-      GROUP_CONTRIBUTIONS.md
-      
-      SOURCE_INVENTORY.csv
-      
-      DATA_DICTIONARY.csv 
-      
-      VALIDATION_LOG.csv
-    
-    exports/
-    
-      export_manifest.csv
-      
-      object_properties_export.csv
-      
-      scene_links_export.csv
-      
-      grasp_validity_export.csv
-      
-      ingest_runs_export.csv
-      
-      grasp_configurations_export.csv
+[`team3_cs430_final/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1)
+* [README.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/README.md)
+* [requirements.txt](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/requirements.txt)
+* [config.example.env](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/config.example.env) *(not yet in branch)*
+* `allocation/` *(not yet a folder in branch — currently at root: [`team_3.csv`](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/team_3.csv))*
+  * [team_3.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/team_3.csv)
+* [`schema/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1/schema)
+  * [schema.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/schema/schema.sql)
+  * [seed_reference_data.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/schema/seed_reference_data.sql)
+  * [check_schema.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/schema/check_schema.sql)
+  * [verified_evaluation_limits.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/schema/verified_evaluation_limits.sql)
+  * [verified_evaluation_limits.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/schema/verified_evaluation_limits.csv)
+* [`etl/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1/etl)
+  * [db_connection.py](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/etl/db_connection.py)
+  * [inspect_bodex.py](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/etl/inspect_bodex.py)
+  * [validate_bodex.py](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/etl/validate_bodex.py)
+  * [validation_checks.py](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/etl/validation_checks.py)
+  * [import_bodex.py](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/etl/import_bodex.py)
+  * [export_data.py](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/etl/export_data.py)
+  * [generate_export_sql.py](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/etl/generate_export_sql.py)
+  * [verify_exports.py](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/etl/verify_exports.py)
+* [`sql/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1/sql)
+  * [queries.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/sql/queries.sql)
+  * [export_queries.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/sql/export_queries.sql)
+  * [validate_database.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/sql/validate_database.sql)
+  * [views.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/sql/views.sql)
+  * [test_connection.sql](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/sql/test_connection.sql)
+* [`docs/`](https://github.com/PaigeSu1/CS_430_Project2/tree/Working-majority-v1/docs)
+  * [ER_Diagram.pdf](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/ER_Diagram.pdf)
+  * [ER_Diagram.mwb](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/ER_Diagram.mwb)
+  * [group_report.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/group_report.md)
+  * [validation_report.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/validation_report.md)
+  * [group_contribution.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/group_contribution.md)
+  * [SHARED_DATABASE_CONTRACT.md](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/SHARED_DATABASE_CONTRACT.md)
+  * [SOURCE INVENTORY .csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/SOURCE%20INVENTORY%20.csv)
+  * [DATA_DICTIONARY.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/DATA_DICTIONARY.csv)
+  * [team_3_data_dictionary.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/Working-majority-v1/docs/team_3_data_dictionary.csv)
+  * [VALIDATION_LOG.csv](
 
       
 ## Create and inspect the database
