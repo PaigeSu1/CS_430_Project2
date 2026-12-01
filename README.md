@@ -2,6 +2,36 @@
 
 This package implements the 20 logical tables from the project instructions, shared contract v1.1. It is a Team 3 implementation, not the instructor's original reference DDL. It does not import the dataset. Keep the prepared `data/` and `prep/` directories unchanged. The ERD is deferred.
 
+## Index for Final Project Submission
+team3_cs430_final/
+  README.md
+  requirements.txt
+  config.example.env
+  allocation/
+    team_3.csv
+  schema/
+    schema.sql
+    Seed_reference_data.sql- needs to be looked at; confusing at the moment 
+  etl/
+    sql/
+      queries.sql
+    docs/
+      erd.pdf
+      group_report.md
+      validation_report.md
+      GROUP_CONTRIBUTIONS.md
+      SOURCE_INVENTORY.csv
+      DATA_DICTIONARY.csv 
+      VALIDATION_LOG.csv
+    exports/
+      export_manifest.csv
+      object_properties_export.csv
+      scene_links_export.csv
+      grasp_validity_export.csv
+      ingest_runs_export.csv
+      grasp_configurations_export.csv
+
+      
 ## Create and inspect the database
 
 Use MySQL 8.0.29+ or 8.4. In MySQL Workbench, connect to your running MySQL server, open and execute each script in order:
