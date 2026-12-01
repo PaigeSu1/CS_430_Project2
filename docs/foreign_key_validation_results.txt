@@ -1,0 +1,426 @@
+TEAM 3 FOREIGN KEY VALIDATION
+2026-11-30 20:11:06.765698
+
+============================================================
+Foreign Key Enforcement
+============================================================
+@@SESSION.foreign_key_checks
+1
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+Defined Foreign Key Relationships
+============================================================
+TABLE_NAME | COLUMN_NAME | REFERENCED_TABLE_NAME | REFERENCED_COLUMN_NAME
+asset_files | dataset_code | dataset_sources | dataset_code
+asset_files | ingest_run_id | ingest_runs | ingest_run_id
+grasp_configurations | grasp_id | grasps | grasp_id
+grasp_configurations | ingest_run_id | ingest_runs | ingest_run_id
+grasp_metrics | grasp_id | grasps | grasp_id
+grasp_metrics | ingest_run_id | ingest_runs | ingest_run_id
+grasp_metrics | metric_name | metric_definitions | metric_name
+grasp_validity_flags | check_code | validity_checks | check_code
+grasp_validity_flags | grasp_id | grasps | grasp_id
+grasp_validity_flags | ingest_run_id | ingest_runs | ingest_run_id
+grasp_validity_flags | scene_id | scenes | scene_id
+grasps | gripper_id | grippers | gripper_id
+grasps | ingest_run_id | ingest_runs | ingest_run_id
+grasps | object_id | objects | object_id
+grasps | observation_id | observations | observation_id
+grasps | scene_cfg_asset_id | asset_files | asset_id
+grasps | source_asset_id | asset_files | asset_id
+grippers | dataset_code | dataset_sources | dataset_code
+hand_joints | gripper_id | hand_models | gripper_id
+hand_models | gripper_id | grippers | gripper_id
+ingest_run_files | asset_id | asset_files | asset_id
+ingest_run_files | ingest_run_id | ingest_runs | ingest_run_id
+metric_definitions | dataset_code | dataset_sources | dataset_code
+object_physical_properties | ingest_run_id | ingest_runs | ingest_run_id
+object_physical_properties | object_id | objects | object_id
+object_physical_properties | source_asset_id | asset_files | asset_id
+objects | dataset_code | dataset_sources | dataset_code
+objects | ingest_run_id | ingest_runs | ingest_run_id
+objects | mesh_asset_id | asset_files | asset_id
+observations | depth_asset_id | asset_files | asset_id
+observations | ingest_run_id | ingest_runs | ingest_run_id
+observations | scene_id | scenes | scene_id
+scene_objects | ingest_run_id | ingest_runs | ingest_run_id
+scene_objects | object_id | objects | object_id
+scene_objects | scene_id | scenes | scene_id
+scenes | dataset_code | dataset_sources | dataset_code
+scenes | ingest_run_id | ingest_runs | ingest_run_id
+simulation_protocols | metric_name | metric_definitions | metric_name
+split_assignments | ingest_run_id | ingest_runs | ingest_run_id
+split_assignments | object_id | objects | object_id
+Returned rows: 40
+Execution: COMPLETED
+Elapsed seconds: 0.03
+
+============================================================
+asset_files.dataset_code -> dataset_sources.dataset_code
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.08
+
+============================================================
+asset_files.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.03
+
+============================================================
+grasp_configurations.grasp_id -> grasps.grasp_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 14.84
+
+============================================================
+grasp_configurations.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 4.41
+
+============================================================
+grasp_metrics.grasp_id -> grasps.grasp_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 13.18
+
+============================================================
+grasp_metrics.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 2.10
+
+============================================================
+grasp_metrics.metric_name -> metric_definitions.metric_name
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 2.31
+
+============================================================
+grasp_validity_flags.check_code -> validity_checks.check_code
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 8.40
+
+============================================================
+grasp_validity_flags.grasp_id -> grasps.grasp_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 32.72
+
+============================================================
+grasp_validity_flags.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 6.75
+
+============================================================
+grasp_validity_flags.scene_id -> scenes.scene_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+grasps.gripper_id -> grippers.gripper_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 2.57
+
+============================================================
+grasps.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 1.29
+
+============================================================
+grasps.object_id -> objects.object_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 2.98
+
+============================================================
+grasps.observation_id -> observations.observation_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+grasps.scene_cfg_asset_id -> asset_files.asset_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 2.44
+
+============================================================
+grasps.source_asset_id -> asset_files.asset_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 1.19
+
+============================================================
+grippers.dataset_code -> dataset_sources.dataset_code
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+hand_joints.gripper_id -> hand_models.gripper_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+hand_models.gripper_id -> grippers.gripper_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+ingest_run_files.asset_id -> asset_files.asset_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.06
+
+============================================================
+ingest_run_files.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+metric_definitions.dataset_code -> dataset_sources.dataset_code
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+object_physical_properties.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.04
+
+============================================================
+object_physical_properties.object_id -> objects.object_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.03
+
+============================================================
+object_physical_properties.source_asset_id -> asset_files.asset_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.02
+
+============================================================
+objects.dataset_code -> dataset_sources.dataset_code
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+objects.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+objects.mesh_asset_id -> asset_files.asset_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+observations.depth_asset_id -> asset_files.asset_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+observations.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+observations.scene_id -> scenes.scene_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+scene_objects.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+scene_objects.object_id -> objects.object_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+scene_objects.scene_id -> scenes.scene_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+scenes.dataset_code -> dataset_sources.dataset_code
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.02
+
+============================================================
+scenes.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+simulation_protocols.metric_name -> metric_definitions.metric_name
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+split_assignments.ingest_run_id -> ingest_runs.ingest_run_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.02
+
+============================================================
+split_assignments.object_id -> objects.object_id
+============================================================
+orphan_count
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+FOREIGN KEY VALIDATION SUMMARY
+Relationships found: 40
+Successful checks: 40
+Execution errors: 0
+Total detected orphan references: 0
+Overall result: PASS

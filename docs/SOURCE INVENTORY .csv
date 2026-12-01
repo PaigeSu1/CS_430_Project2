@@ -1,0 +1,5 @@
+﻿dataset,source_file,dataset_revision,source_url,size_bytes,sha256,verification_status
+BODex,allegro.tar.gz,7f25e59,https://huggingface.co/datasets/JiayiChenPKU/BODex/blob/main/synthesized_grasps/allegro.tar.gz,317751795,c77ecd237864d1d4dd5729398d2f8589c08b43f98ce8bf8fa37977fdcdb49be7,Published metadata
+BODex,leap.tar.gz,7f25e59,https://huggingface.co/datasets/JiayiChenPKU/BODex/blob/main/synthesized_grasps/leap.tar.gz,321743554,2cec61995e612cdff83ca927908983bcce02ad301d8a64afbac0fa40824cc28a,Published metadata
+BODex,shadow.tar.gz,7f25e59,https://huggingface.co/datasets/JiayiChenPKU/BODex/blob/main/synthesized_grasps/shadow.tar.gz,365626606,d92b17d73bf68f8b0d1dd8f879a07e37414ea337125a22d7d29258935384dc87,Published metadata
+BODex,DGN_2k_processed.tar.gz,7f25e59,https://huggingface.co/datasets/JiayiChenPKU/BODex/blob/main/object_assets/DGN_2k_processed.tar.gz,547813178,4104b81bc5c01b458ad66be37b45f8e0a6d79c07258908cdc2a438c0119132ec,Published metadata

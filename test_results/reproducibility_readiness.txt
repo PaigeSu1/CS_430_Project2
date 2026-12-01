@@ -1,0 +1,78 @@
+=======================================================
+TEAM 3 BODEX REPRODUCIBILITY READINESS TEST
+=======================================================
+Date: 2026-11-30 17:52:46.857050
+Python version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+
+1. REQUIRED PROJECT FILES
+PASS: README.md
+PASS: requirements.txt
+PASS: team_3.csv
+PASS: rebuild_project.py
+PASS: prepare_team3_v2.py
+PASS: check_data.py
+PASS: schema/schema.sql
+PASS: schema/seed_reference_data.sql
+PASS: schema/verified_evaluation_limits.sql
+PASS: schema/check_schema.sql
+PASS: etl/db_connection.py
+PASS: etl/import_bodex.py
+PASS: etl/validation_checks.py
+PASS: etl/export_data.py
+PASS: etl/verify_exports.py
+PASS: sql/views.sql
+PASS: sql/queries.sql
+PASS: sql/validate_database.sql
+
+2. PYTHON SYNTAX
+PASS: rebuild_project.py
+PASS: prepare_team3_v2.py
+PASS: check_data.py
+PASS: etl/db_connection.py
+PASS: etl/import_bodex.py
+PASS: etl/validation_checks.py
+PASS: etl/export_data.py
+PASS: etl/verify_exports.py
+
+3. PYTHON DEPENDENCIES
+PASS: NumPy installed
+NumPy version: 2.4.6
+PASS: MySQL Connector installed
+Connector version: 26.10.0
+
+4. ORIGINAL ALLOCATION CHECKSUM
+PASS: Original instructor allocation unchanged
+Actual SHA256: a4d34edc739f60a208d8b65ef6f8686d11cbb8e607e00d3245a2edacb06d4ab8
+
+5. SOURCE ARCHIVE ACCESSIBILITY
+Checking: allegro.tar.gz
+PASS: allegro.tar.gz accessible
+Expected bytes: 317751795
+Checking: leap.tar.gz
+PASS: leap.tar.gz accessible
+Expected bytes: 321743554
+Checking: shadow.tar.gz
+PASS: shadow.tar.gz accessible
+Expected bytes: 365626606
+Checking: DGN_2k_processed.tar.gz
+PASS: DGN_2k_processed.tar.gz accessible
+Expected bytes: 547813178
+
+6. MYSQL SERVER CONNECTIVITY
+PASS: MySQL server connection
+MySQL version: 8.0.46
+
+7. AVAILABLE DISK SPACE
+Available disk space: 158.99 GiB
+PASS: Project storage estimate
+
+=======================================================
+REPRODUCIBILITY READINESS SUMMARY
+=======================================================
+Passed checks: 35
+Failed checks: 0
+Warnings: 0
+READINESS CHECKS: PASS
+Full database reconstruction: NOT EXECUTED
+This test does not establish successful end-to-end reproduction.
+Results saved to: C:\Users\agent\OneDrive\Documents\CS_430_Final_Porject\Team3_Python_MySQL_Starter\test_results\reproducibility_readiness.txt

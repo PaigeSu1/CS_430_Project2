@@ -1,0 +1,303 @@
+TEAM 3 BODEX DATABASE VALIDATION
+2026-11-30 20:06:11.501422
+
+============================================================
+Database Information
+============================================================
+DATABASE() | VERSION()
+cs430_team3 | 8.0.46
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+VALIDATION 1
+============================================================
+table_name | expected_count | actual_count | validation_result
+objects | 796 | 796 | PASS
+asset_files | 13532 | 13532 | PASS
+split_assignments | 796 | 796 | PASS
+object_physical_properties | 12736 | 12736 | PASS
+grasps | 1359944 | 1359944 | PASS
+grasp_configurations | 4079832 | 4079832 | PASS
+grasp_metrics | 1359944 | 1359944 | PASS
+grasp_validity_flags | 6799720 | 6799720 | PASS
+scenes | 0 | 0 | PASS
+scene_objects | 0 | 0 | PASS
+observations | 0 | 0 | PASS
+Returned rows: 11
+Execution: COMPLETED
+Elapsed seconds: 10.45
+
+============================================================
+VALIDATION 2
+============================================================
+gripper_id | actual_grasps | expected_grasps | validation_result
+bodex_allegro_right | 451800 | 451800 | PASS
+bodex_leap_right | 454794 | 454794 | PASS
+bodex_shadow_right | 453350 | 453350 | PASS
+Returned rows: 3
+Execution: COMPLETED
+Elapsed seconds: 2.65
+
+============================================================
+VALIDATION 3
+============================================================
+duplicate_object_groups
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+VALIDATION 4
+============================================================
+duplicate_grasp_groups
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 4.36
+
+============================================================
+VALIDATION 5
+============================================================
+duplicate_source_rows
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 1.43
+
+============================================================
+VALIDATION 6
+============================================================
+incorrect_stage_counts
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 28.12
+
+============================================================
+VALIDATION 7
+============================================================
+stage | total_configurations
+pregrasp | 1359944
+grasp | 1359944
+squeeze | 1359944
+Returned rows: 3
+Execution: COMPLETED
+Elapsed seconds: 8.26
+
+============================================================
+VALIDATION 8
+============================================================
+incorrect_joint_dimensions
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 65.04
+
+============================================================
+VALIDATION 9
+============================================================
+incorrect_metric_counts
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 14.88
+
+============================================================
+VALIDATION 10
+============================================================
+incorrect_metric_values
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 2.56
+
+============================================================
+VALIDATION 11
+============================================================
+incorrect_validity_counts
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 46.00
+
+============================================================
+VALIDATION 12
+============================================================
+check_code | total_checks | passed_checks | failed_checks
+bodex_joints_within_mjcf_limits | 1359944 | 1356393 | 3551
+bodex_quat_unit_norm | 1359944 | 1359944 | 0
+bodex_scene_path_matches_file | 1359944 | 1359944 | 0
+bodex_squeeze_identity | 1359944 | 1359944 | 0
+load_pose_finite | 1359944 | 1359944 | 0
+Returned rows: 5
+Execution: COMPLETED
+Elapsed seconds: 12.00
+
+============================================================
+VALIDATION 13
+============================================================
+gripper_id | total_checks | passed_checks | failed_checks
+bodex_allegro_right | 451800 | 451800 | 0
+bodex_leap_right | 454794 | 451243 | 3551
+bodex_shadow_right | 453350 | 453350 | 0
+Returned rows: 3
+Execution: COMPLETED
+Elapsed seconds: 90.78
+
+============================================================
+VALIDATION 14
+============================================================
+total_joint_limit_failures
+3551
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+VALIDATION 15
+============================================================
+ingest_run_id | joint_limit_failures
+375c6d22-0c4b-4b53-a1d0-9d0d3c52f73e | 2
+2f949a4b-750c-4db6-971e-812f7ecb3886 | 3549
+Returned rows: 2
+Execution: COMPLETED
+Elapsed seconds: 1.12
+
+============================================================
+VALIDATION 16
+============================================================
+split | actual_objects | expected_objects
+test | 80 | 80
+train | 621 | 621
+val | 95 | 95
+Returned rows: 3
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+VALIDATION 17
+============================================================
+objects_without_split
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+VALIDATION 18
+============================================================
+primary_split | source_official_split | total_objects
+test | train | 61
+train | train | 517
+train | test | 104
+val | train | 78
+test | test | 19
+val | test | 17
+Returned rows: 6
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+============================================================
+VALIDATION 19
+============================================================
+property_name | value_state | total_properties
+mass | set_by_protocol | 3184
+density | set_by_protocol | 3184
+friction | set_by_protocol | 3184
+scale | present | 3184
+Returned rows: 4
+Execution: COMPLETED
+Elapsed seconds: 0.11
+
+============================================================
+VALIDATION 20
+============================================================
+incorrect_physical_properties
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.04
+
+============================================================
+VALIDATION 21
+============================================================
+incorrect_pose_records
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 4.58
+
+============================================================
+VALIDATION 22
+============================================================
+missing_source_checksums
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.07
+
+============================================================
+VALIDATION 23
+============================================================
+invalid_ingest_references
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 1.33
+
+============================================================
+VALIDATION 24
+============================================================
+invalid_source_references
+0
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 1.28
+
+============================================================
+VALIDATION 25
+============================================================
+ingest_run_id | script_name | script_version | started_at_utc | finished_at_utc | rows_parsed | rows_loaded | rows_rejected | validation_summary
+930f5ba7-c6e7-4472-ae38-efb5c5fb212a | import_bodex.py | 1.0 | 2026-11-29 02:02:15.936711 | 2026-11-29 02:02:16.298022 | 191 | 191 | 0 | {"status": "completed", "skipped": 0, "failed_checks": {}, "completed_files": 1}
+4a4f3d59-f3c3-42c5-b566-1a70f2650087 | import_bodex.py | 1.0 | 2026-11-29 02:03:13.565929 | 2026-11-29 02:03:13.596510 | 191 | 0 | 0 | {"status": "completed", "skipped": 191, "failed_checks": {}, "completed_files": 1}
+375c6d22-0c4b-4b53-a1d0-9d0d3c52f73e | import_bodex.py | 1.0 | 2026-11-29 02:03:55.503079 | 2026-11-29 02:03:58.695774 | 2242 | 2051 | 0 | {"status": "completed", "skipped": 191, "failed_checks": {"bodex_joints_within_mjcf_limits": 2}, "completed_files": 12}
+2f949a4b-750c-4db6-971e-812f7ecb3886 | import_bodex.py | 1.0 | 2026-11-29 02:04:52.508172 | 2026-11-29 02:45:01.330241 | 1359944 | 1357702 | 0 | {"status": "completed", "skipped": 2242, "failed_checks": {"bodex_joints_within_mjcf_limits": 3549}, "completed_files": 9552}
+Returned rows: 4
+Execution: COMPLETED
+Elapsed seconds: 0.00
+
+============================================================
+VALIDATION 26
+============================================================
+imported_grasp_files
+9552
+Returned rows: 1
+Execution: COMPLETED
+Elapsed seconds: 0.07
+
+============================================================
+VALIDATION 27
+============================================================
+asset_kind | total_assets | total_bytes
+npy | 12736 | 417651676
+mesh | 796 | 107042213
+Returned rows: 2
+Execution: COMPLETED
+Elapsed seconds: 0.04
+
+============================================================
+VALIDATION 28
+============================================================
+gripper_id | total_joints | missing_limits
+bodex_allegro_right | 16 | 0
+bodex_leap_right | 16 | 0
+bodex_shadow_right | 22 | 0
+Returned rows: 3
+Execution: COMPLETED
+Elapsed seconds: 0.01
+
+Database validation execution finished.
+Validation statements attempted: 28

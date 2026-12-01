@@ -1,0 +1,166 @@
+table_name,column_name,sql_definition,description
+dataset_sources,dataset_code,VARCHAR(16) PRIMARY KEY,Controlled source code
+dataset_sources,source_version,VARCHAR(255) NOT NULL,Dataset release identifier
+dataset_sources,source_url,TEXT NOT NULL,Official dataset URL
+dataset_sources,license_note,TEXT NOT NULL,Licence and redistribution restrictions
+dataset_sources,retrieval_snapshot,VARCHAR(255) NOT NULL,Source revision or archive snapshot
+grippers,gripper_id,VARCHAR(40) PRIMARY KEY,Contract gripper identifier
+grippers,dataset_code,VARCHAR(16) NOT NULL,Source dataset
+grippers,gripper_name,VARCHAR(255) NOT NULL,Human-readable name
+grippers,gripper_type,"ENUM('parallel_jaw','dexterous_hand') NOT NULL",Gripper mechanism
+grippers,source_evidence,TEXT NOT NULL,Model path or evidence
+hand_models,gripper_id,VARCHAR(40) PRIMARY KEY,Dexterous hand identifier
+hand_models,n_joints,TINYINT UNSIGNED NOT NULL,Number of source joint variables
+hand_models,config_width,TINYINT UNSIGNED NOT NULL,Seven root values plus joint count
+hand_models,root_layout,VARCHAR(32) NOT NULL,Root configuration order
+hand_models,translation_unit,VARCHAR(8) NOT NULL,Position units
+hand_models,angle_unit,VARCHAR(8) NOT NULL,Joint units
+hand_models,quaternion_order,CHAR(4) NOT NULL,Quaternion convention
+hand_models,mjcf_model_file,VARCHAR(512) NOT NULL,Evaluation model repository path
+hand_models,mjcf_commit,VARCHAR(40) NOT NULL,Evaluation repository revision
+hand_models,synthesis_model_file,VARCHAR(512),"Synthesis URDF path, NULL if not verified"
+hand_models,synthesis_revision,VARCHAR(40),"Synthesis model revision, NULL if not verified"
+hand_models,reference_note,TEXT NOT NULL,Verification status
+hand_joints,gripper_id,VARCHAR(40) NOT NULL,Hand identifier
+hand_joints,joint_index,TINYINT UNSIGNED NOT NULL,Zero-based JSON array position
+hand_joints,joint_name,VARCHAR(64) NOT NULL,Evaluation MJCF joint name
+hand_joints,mjcf_lower_rad,DOUBLE,Evaluation lower joint limit in radians; NULL pending evidence
+hand_joints,mjcf_upper_rad,DOUBLE,Evaluation upper joint limit in radians; NULL pending evidence
+hand_joints,synthesis_joint_name,VARCHAR(64),Synthesis joint name; NULL pending evidence
+hand_joints,synthesis_lower_rad,DOUBLE,Synthesis lower joint limit in radians
+hand_joints,synthesis_upper_rad,DOUBLE,Synthesis upper joint limit in radians
+hand_joints,reference_note,TEXT NOT NULL,Evidence and verification status
+metric_definitions,metric_name,VARCHAR(80) PRIMARY KEY,Contract metric name
+metric_definitions,dataset_code,VARCHAR(16) NOT NULL,Dataset defining this metric
+metric_definitions,source_field,TEXT NOT NULL,Original field or membership evidence
+metric_definitions,meaning,TEXT NOT NULL,Semantics of the metric
+metric_definitions,metric_unit,VARCHAR(40),"Documented unit, otherwise NULL"
+metric_definitions,preferred_direction,"ENUM('higher','lower','binary','none') NOT NULL",Meaning of increasing values
+metric_definitions,invalid_sentinel,DOUBLE,"Source sentinel, NULL if none"
+metric_definitions,documented_threshold,DOUBLE,"Source threshold as metadata, not a derived label"
+metric_definitions,positives_only,BOOLEAN NOT NULL,True when only positive labels are released
+metric_definitions,evaluation_method,TEXT NOT NULL,Source evaluation context
+simulation_protocols,protocol_id,VARCHAR(80) PRIMARY KEY,Documented simulation protocol
+simulation_protocols,metric_name,VARCHAR(80) NOT NULL,Metric that this protocol may have produced
+simulation_protocols,protocol_role,"ENUM('paper','code_main','code_baseline') NOT NULL",Protocol source type
+simulation_protocols,source_reference,TEXT NOT NULL,Paper or code reference
+simulation_protocols,object_mass_kg,DOUBLE NOT NULL,"Protocol mass, not measured object mass"
+simulation_protocols,mass_status,"ENUM('confirmed','unconfirmed') NOT NULL",Whether protocol produced released labels
+simulation_protocols,translation_threshold_m,DOUBLE NOT NULL,Maximum displacement threshold
+simulation_protocols,rotation_threshold_deg,DOUBLE NOT NULL,Maximum rotation threshold
+simulation_protocols,hold_seconds,DOUBLE NOT NULL,Reported duration threshold or duration
+simulation_protocols,protocol_parameters,JSON NOT NULL,Documented settings and uncertainties
+validity_checks,check_code,VARCHAR(80) PRIMARY KEY,Contract check identifier
+validity_checks,dataset_scope,VARCHAR(16) NOT NULL,Dataset code or all
+validity_checks,check_origin,VARCHAR(16) NOT NULL,Source or load-time origin
+validity_checks,scene_specific,BOOLEAN NOT NULL,Whether the flag is specific to a scene
+validity_checks,description,TEXT NOT NULL,Definition and tolerance
+ingest_runs,ingest_run_id,CHAR(36) PRIMARY KEY,"UUIDv4, generated once per import run"
+ingest_runs,script_name,VARCHAR(255) NOT NULL,Importer file name
+ingest_runs,script_version,VARCHAR(128) NOT NULL,Git commit or version tag
+ingest_runs,started_at_utc,DATETIME(6) NOT NULL,UTC start time
+ingest_runs,finished_at_utc,DATETIME(6),UTC finish time
+ingest_runs,mysql_version,VARCHAR(128) NOT NULL,MySQL server version
+ingest_runs,rows_parsed,BIGINT UNSIGNED NOT NULL DEFAULT 0,Source records parsed
+ingest_runs,rows_loaded,BIGINT UNSIGNED NOT NULL DEFAULT 0,Source records loaded or matched; document convention
+ingest_runs,rows_rejected,BIGINT UNSIGNED NOT NULL DEFAULT 0,Source records rejected
+ingest_runs,validation_summary,JSON,"Run status, count details and failures"
+asset_files,asset_id,BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,Internal asset identifier
+asset_files,dataset_code,VARCHAR(16) NOT NULL,Dataset owning asset
+asset_files,source_file_relpath,VARCHAR(512) NOT NULL,Path relative to archive root or archive basename
+asset_files,asset_kind,"ENUM('archive','hdf5','npz','npy','mesh','sdf','urdf','mjcf','rgb','depth','pointcloud','camera_metadata','config','readme') NOT NULL",Contract asset type
+asset_files,original_location,TEXT NOT NULL,Official URL or archive::member path
+asset_files,storage_relpath,VARCHAR(512),"Relative local storage path, if available"
+asset_files,sha256,CHAR(64),SHA-256 of file bytes
+asset_files,bytes,BIGINT UNSIGNED,File size in bytes
+asset_files,access_status,"ENUM('available','not_downloaded','missing','restricted') NOT NULL",Availability of referenced asset
+asset_files,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+ingest_run_files,ingest_run_id,CHAR(36) NOT NULL,Run which read the source file
+ingest_run_files,asset_id,BIGINT UNSIGNED NOT NULL,Asset read in this run
+ingest_run_files,source_file_sha256,CHAR(64) NOT NULL,Actual hash computed during this run
+ingest_run_files,source_file_bytes,BIGINT UNSIGNED NOT NULL,Actual byte size during this run
+ingest_run_files,rows_parsed,BIGINT UNSIGNED NOT NULL DEFAULT 0,Source records parsed in file
+ingest_run_files,rows_loaded,BIGINT UNSIGNED NOT NULL DEFAULT 0,Source records loaded or matched from file
+ingest_run_files,rows_rejected,BIGINT UNSIGNED NOT NULL DEFAULT 0,Source records rejected from file
+ingest_run_files,validation_summary,JSON,File-level validation counts and notes
+objects,object_id,BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,Internal object key
+objects,dataset_code,VARCHAR(16) NOT NULL,Dataset defining object
+objects,source_object_id,VARCHAR(255) NOT NULL,"Original object identity, never category"
+objects,category,VARCHAR(255),Source category copied from allocation
+objects,mesh_asset_id,BIGINT UNSIGNED,Mesh reference
+objects,object_scale,DOUBLE,Single object-level scale if applicable; BODex uses variants
+objects,object_frame,VARCHAR(64),"Source object frame, if documented"
+objects,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+split_assignments,object_id,BIGINT UNSIGNED PRIMARY KEY,One split assignment per object
+split_assignments,split,"ENUM('train','val','test') NOT NULL",Instructor primary split
+split_assignments,split_origin,VARCHAR(40) NOT NULL,Instructor split provenance
+split_assignments,source_official_split,"ENUM('train','test')",BODex official source split
+split_assignments,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+object_physical_properties,object_id,BIGINT UNSIGNED NOT NULL,Object owning the property
+object_physical_properties,source_variant_id,VARCHAR(255) NOT NULL,Source variant e.g. scale006
+object_physical_properties,property_name,"ENUM('mass','density','friction','scale','volume','center_of_mass','inertia') NOT NULL",Source property
+object_physical_properties,value,DOUBLE,Raw scalar; scale uses first component
+object_physical_properties,value_json,JSON,Raw vector or matrix; scale stores three components
+object_physical_properties,unit,VARCHAR(32),Documented unit only
+object_physical_properties,unit_status,"ENUM('source_documented','not_stated_in_source') NOT NULL",Unit evidence
+object_physical_properties,value_state,"ENUM('present','not_provided_by_source','set_by_protocol','unavailable','unknown') NOT NULL",Why the value exists or is missing
+object_physical_properties,source_field,VARCHAR(512),Exact source key; NULL if not provided
+object_physical_properties,source_asset_id,BIGINT UNSIGNED,Source variant asset for provenance
+object_physical_properties,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+scenes,scene_id,BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,Internal Dex-Net pile key; unused by BODex
+scenes,dataset_code,VARCHAR(16) NOT NULL,Dataset of scene
+scenes,source_scene_id,VARCHAR(255) NOT NULL,Original pile key
+scenes,scene_kind,ENUM('dexnet21_pile') NOT NULL,Contract scene kind
+scenes,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+scene_objects,scene_id,BIGINT UNSIGNED NOT NULL,Pile containing an object
+scene_objects,object_id,BIGINT UNSIGNED NOT NULL,Object in the pile
+scene_objects,membership_basis,ENUM('grasped_in_datapoint') NOT NULL,Reason for scene membership
+scene_objects,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+observations,observation_id,BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,Internal observation key; unused by BODex
+observations,scene_id,BIGINT UNSIGNED NOT NULL,Dex-Net pile
+observations,source_observation_ref,VARCHAR(255) NOT NULL,Original datapoint key
+observations,subset,VARCHAR(100) NOT NULL,Dex-Net subset
+observations,tensor_file_number,CHAR(5) NOT NULL,Five-digit tensor file number
+observations,tensor_row_index,INT UNSIGNED NOT NULL,Zero-based tensor row
+observations,traj_id,VARCHAR(100),Original trajectory ID
+observations,depth_asset_id,BIGINT UNSIGNED,Depth image asset
+observations,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+grasps,grasp_id,BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,Internal surrogate key; never exported
+grasps,object_id,BIGINT UNSIGNED NOT NULL,Source object
+grasps,source_grasp_id,VARCHAR(255) NOT NULL,Contract source key hand:variant:row for BODex; object-scoped
+grasps,gripper_id,VARCHAR(40) NOT NULL,Contract gripper ID
+grasps,source_variant_id,VARCHAR(255) NOT NULL,"Variant, e.g. scale006"
+grasps,source_row_index,INT UNSIGNED NOT NULL,Zero-based original row index
+grasps,pose_representation,"ENUM('6dof_se3','planar_image','floating_hand_qpos') NOT NULL",Source representation
+grasps,pose_from_frame,VARCHAR(64) NOT NULL,Source frame or unknown
+grasps,pose_to_frame,VARCHAR(64) NOT NULL,Target frame or unknown
+grasps,translation_unit,VARCHAR(32) NOT NULL,Distance unit or unknown
+grasps,pose_matrix_json,JSON,Non-BODex pose; NULL for BODex
+grasps,source_asset_id,BIGINT UNSIGNED NOT NULL,Source grasp NPY file
+grasps,scene_cfg_asset_id,BIGINT UNSIGNED,"Expected scene configuration asset, not a database scene"
+grasps,observation_id,BIGINT UNSIGNED,Dex-Net observation; NULL for BODex
+grasps,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+grasp_configurations,grasp_id,BIGINT UNSIGNED NOT NULL,Grasp owning the stage
+grasp_configurations,stage,"ENUM('pregrasp','grasp','squeeze') NOT NULL",Configuration stage
+grasp_configurations,root_tx,DOUBLE NOT NULL,Root X metres
+grasp_configurations,root_ty,DOUBLE NOT NULL,Root Y metres
+grasp_configurations,root_tz,DOUBLE NOT NULL,Root Z metres
+grasp_configurations,root_qw,DOUBLE NOT NULL,Quaternion scalar w
+grasp_configurations,root_qx,DOUBLE NOT NULL,Quaternion x
+grasp_configurations,root_qy,DOUBLE NOT NULL,Quaternion y
+grasp_configurations,root_qz,DOUBLE NOT NULL,Quaternion z
+grasp_configurations,joint_values,JSON NOT NULL,Joint angle array in radians in hand_joints order
+grasp_configurations,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+grasp_metrics,grasp_id,BIGINT UNSIGNED NOT NULL,Grasp being evaluated
+grasp_metrics,metric_name,VARCHAR(80) NOT NULL,Named source metric
+grasp_metrics,metric_value,DOUBLE,Original raw metric value
+grasp_metrics,value_state,"ENUM('present','invalid_sentinel','not_applicable','unknown','unavailable') NOT NULL",Metric availability state
+grasp_metrics,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
+grasp_validity_flags,flag_id,BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,Internal validity flag key
+grasp_validity_flags,grasp_id,BIGINT UNSIGNED NOT NULL,Grasp being checked
+grasp_validity_flags,check_code,VARCHAR(80) NOT NULL,Named validity check
+grasp_validity_flags,scene_id,BIGINT UNSIGNED,Scene for scene-specific checks; NULL for BODex
+grasp_validity_flags,scene_key,"BIGINT UNSIGNED GENERATED ALWAYS AS (IFNULL(scene_id,0)) STORED",Internal NULL-safe uniqueness helper; not exported
+grasp_validity_flags,source_value,TEXT,Raw source flag text; NULL for load-time checks
+grasp_validity_flags,passed,BOOLEAN NOT NULL,"Boolean result, independent of metrics"
+grasp_validity_flags,ingest_run_id,CHAR(36) NOT NULL,UUIDv4 of the run that first loaded this row
