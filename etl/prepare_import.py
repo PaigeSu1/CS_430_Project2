@@ -1,6 +1,4 @@
 #import in the complete Dataset
-
-
 from pathlib import Path
 import argparse
 import csv
@@ -12,11 +10,7 @@ import uuid
 from db_connection import connect_to_database
 from validation_checks import validate_grasp
 
-
-# ==================================================
-# SECTION 1: PROJECT FILE LOCATIONS
-# ==================================================
-
+# Enusre the project file loactions 
 # Locate the main project folder.
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -27,12 +21,7 @@ DATA = ROOT / "data"
 ALLOCATION = ROOT / "team_3.csv"
 
 
-
-
-# ==================================================
-# SECTION 9: INGEST RUN MANAGEMENT
-# ==================================================
-
+# ingest run management
 def create_ingest_run(cursor):
 
     # Generate a unique identifier for this import.
@@ -64,14 +53,7 @@ def create_ingest_run(cursor):
     return run_id
 
 
-def finish_ingest_run(
-    cursor,
-    run_id,
-    parsed,
-    loaded,
-    rejected,
-    summary
-):
+def finish_ingest_run(cursor,run_id, parsed,loaded,rejected,summary):
 
     cursor.execute("""
         UPDATE ingest_runs
@@ -91,30 +73,15 @@ def finish_ingest_run(
     ))
 
 
-# ==================================================
-# SECTION 10: SOURCE ASSET REGISTRATION
-# ==================================================
-
-def register_asset(
-    cursor,
-    source_reference,
-    source_path,
-    asset_kind,
-    run_id
-):
+# register the source asset 
+def register_asset(cursor,source_reference,source_path,asset_kind, run_id):
 
     # Preserve the original archive member path.
-    relative_path = source_reference.split(
-        "::", 1
-    )[-1]
+    relative_path = source_reference.split("::", 1)[-1]
 
     checksum = calculate_sha256(source_path)
-
     file_size = source_path.stat().st_size
-
-    storage_path = source_path.relative_to(
-        ROOT
-    ).as_posix()
+    storage_path = source_path.relative_to(ROOT).as_posix()
 
     # Check whether the asset is already registered.
     cursor.execute("""
@@ -132,13 +99,12 @@ def register_asset(
     if existing is not None:
 
         asset_id, existing_checksum = existing
-
+        
         if existing_checksum != checksum:
             raise ValueError(
                 f"Source checksum changed: "
                 f"{relative_path}"
             )
-
         return asset_id
 
     # Register a new source asset.
@@ -172,17 +138,8 @@ def register_asset(
 
     return cursor.lastrowid
 
-
-# ==================================================
-# SECTION 11: OBJECT REGISTRATION
-# ==================================================
-
-def register_object(
-    cursor,
-    row,
-    mesh_asset_id,
-    run_id
-):
+# register all of the objects
+def register_object(cursor, row, mesh_asset_id,run_id):
 
     source_object_id = row["source_object_id"]
 
@@ -229,10 +186,8 @@ def register_object(
     return cursor.lastrowid
 
 
-# ==================================================
-# SECTION 12: SPLIT ASSIGNMENTS
-# ==================================================
 
+#split assigments  
 def register_split(cursor, object_id, row, run_id):
 
     cursor.execute("""
@@ -279,15 +234,9 @@ def register_split(cursor, object_id, row, run_id):
     ))
 
 
-# ==================================================
-# SECTION 2: COMMAND-LINE ARGUMENTS
-# ==================================================
-
 def get_arguments():
 
-    parser = argparse.ArgumentParser(
-        description="Team 3 BODex ETL Importer"
-    )
+    parser = argparse.ArgumentParser(description="Team 3 BODex ETL Importer")
 
     # Allow testing with a limited number of files.
     parser.add_argument(
@@ -308,35 +257,20 @@ def get_arguments():
     return parser.parse_args()
 
 
-# ==================================================
-# SECTION 3: READ THE TEAM 3 ALLOCATION
-# ==================================================
-
+# Read team 3 allocation file 
 def read_allocation():
 
     if not ALLOCATION.is_file():
 
-        raise FileNotFoundError(
-            f"Allocation file not found: {ALLOCATION}"
-        )
+        raise FileNotFoundError(f"Allocation file not found: {ALLOCATION}")
 
-    with ALLOCATION.open(
-        "r",
-        encoding="utf-8-sig",
-        newline=""
-    ) as file:
-
+    with ALLOCATION.open("r",encoding="utf-8-sig",newline="") as file:
         reader = csv.DictReader(file)
-
         rows = list(reader)
-
     return rows
 
 
-# ==================================================
-# SECTION 4: SELECT FILES FOR PROCESSING
-# ==================================================
-
+# Select files for processing based on project needs 
 def select_files(rows, arguments):
 
     selected = rows
@@ -344,140 +278,82 @@ def select_files(rows, arguments):
     # Select a specific object when requested.
     if arguments.object is not None:
 
-        selected = [
-            row for row in selected
-            if row["source_object_id"]
-            == arguments.object
-        ]
+        selected = [row for row in selected
+            if row["source_object_id"]== arguments.object]
 
     # Limit the number of source files.
     if arguments.limit is not None:
 
         if arguments.limit <= 0:
-
-            raise ValueError(
-                "File limit must be positive."
-            )
+            raise ValueError( "File limit must be positive.")
 
         selected = selected[:arguments.limit]
 
     if not selected:
-
-        raise ValueError(
-            "No source files were selected."
-        )
+        raise ValueError("No source files were selected.")
 
     return selected
 
 
-# ==================================================
-# SECTION 5: LOCATE THE ORIGINAL SOURCE FILE
-# ==================================================
-
+# Loacte the oringal source file that is used within the project
 def get_source_path(row):
 
     # Remove the original archive name.
-    relative_path = row["source_file"].split(
-        "::", 1
-    )[-1]
+    relative_path = row["source_file"].split("::", 1)[-1]
 
     # Locate the extracted research file.
     source_path = DATA / relative_path
 
     if not source_path.is_file():
-
-        raise FileNotFoundError(
-            f"Missing source file: {source_path}"
-        )
+        raise FileNotFoundError(f"Missing source file: {source_path}")
 
     return source_path
 
-
-# ==================================================
-# SECTION 6: CALCULATE THE FILE CHECKSUM
-# ==================================================
-
+# Calulate the file checksum for the files 
 def calculate_sha256(path):
 
     checksum = hashlib.sha256()
-
     with path.open("rb") as file:
-
         while True:
-
             block = file.read(1024 * 1024)
-
             if not block:
                 break
-
             checksum.update(block)
-
     return checksum.hexdigest()
 
 
-# ==================================================
-# SECTION 7: READ AND VERIFY GRASP DATA
-# ==================================================
-
+# Read in and verify the grasp Data. 
 def read_grasp_data(source_path, row):
 
     # Load the trusted course research file.
-    record = np.load(
-        source_path,
-        allow_pickle=True
-    ).item()
+    record = np.load(source_path,allow_pickle=True).item()
 
     # Extract the three configuration stages.
-    pregrasp = np.asarray(
-        record["pregrasp_qpos"]
-    )
+    pregrasp = np.asarray(record["pregrasp_qpos"])
 
-    grasp = np.asarray(
-        record["grasp_qpos"]
-    )
+    grasp = np.asarray(record["grasp_qpos"])
 
-    squeeze = np.asarray(
-        record["squeeze_qpos"]
-    )
+    squeeze = np.asarray(record["squeeze_qpos"])
 
     # Determine the expected number of columns.
     if "bodex_shadow" in row["source_file"]:
-
         expected_width = 29
-
     else:
-
         expected_width = 23
 
     # Verify the dimensions of all three stages.
-    for name, values in [
-        ("pregrasp", pregrasp),
-        ("grasp", grasp),
-        ("squeeze", squeeze)
-    ]:
+    for name, values in [("pregrasp", pregrasp),("grasp", grasp),("squeeze", squeeze)]:
 
         if values.ndim != 2:
-
-            raise ValueError(
-                f"Invalid dimensions: {name}"
-            )
+            raise ValueError(f"Invalid dimensions: {name}")
 
         if values.shape[1] != expected_width:
-
-            raise ValueError(
-                f"Incorrect width: {name}"
-            )
+            raise ValueError(f"Incorrect width: {name}")
 
     # Verify that all stages have the same shape.
-    if not (
-        pregrasp.shape
-        == grasp.shape
-        == squeeze.shape
-    ):
+    if not (pregrasp.shape == grasp.shape == squeeze.shape):
 
-        raise ValueError(
-            "Configuration shapes do not match."
-        )
+        raise ValueError("Configuration shapes do not match.")
 
     # Count the grasps.
     grasp_count = len(grasp)
@@ -489,16 +365,12 @@ def read_grasp_data(source_path, row):
 
         raise ValueError(
             f"Expected {expected_count} grasps, "
-            f"but found {grasp_count}."
-        )
+            f"but found {grasp_count}.")
 
     return record, grasp_count
 
 
-# ==================================================
-# SECTION 8: MAIN PROGRAM
-# ==================================================
-
+#Main
 def main():
 
     arguments = get_arguments()
@@ -507,10 +379,7 @@ def main():
     rows = read_allocation()
 
     # Select the files for this test.
-    selected = select_files(
-        rows,
-        arguments
-    )
+    selected = select_files(rows,arguments)
 
     print("=" * 50)
     print("TEAM 3 BODEX IMPORT PREPARATION")
@@ -526,75 +395,26 @@ def main():
     for index, row in enumerate(selected, start=1):
 
         source_path = get_source_path(row)
-
-        checksum = calculate_sha256(
-            source_path
-        )
-
-        record, grasp_count = read_grasp_data(
-            source_path,
-            row
-        )
-
+        checksum = calculate_sha256(source_path)
+        record, grasp_count = read_grasp_data(source_path,row)
         total_grasps += grasp_count
 
         # Display details during small tests.
         if len(selected) <= 12:
 
             print("\n" + "-" * 50)
-
             print("File number:", index)
 
-            print(
-                "Source:",
-                row["source_file"]
-            )
-
-            print(
-                "Object:",
-                row["source_object_id"]
-            )
-
-            print(
-                "Category:",
-                row["category"]
-            )
-
-            print(
-                "Scale:",
-                row["scale"]
-            )
-
-            print(
-                "Primary split:",
-                row["split"]
-            )
-
-            print(
-                "Official split:",
-                row["source_official_split"]
-            )
-
-            print(
-                "Grasps:",
-                grasp_count
-            )
-
-            print(
-                "Configurations:",
-                grasp_count * 3
-            )
-
-            print(
-                "SHA256:",
-                checksum
-            )
-
-            print(
-                "Scene path:",
-                record.get("scene_path")
-            )
-
+            print("Source:", row["source_file"])
+            print("Object:", row["source_object_id"])
+            print("Category:",row["category"])
+            print("Scale:",row["scale"])
+            print("Primary split:",row["split"])
+            print( "Official split:",row["source_official_split"])
+            print("Grasps:",grasp_count)
+            print("Configurations:",grasp_count * 3)
+            print("SHA256:",checksum)
+            print("Scene path:",record.get("scene_path"))
             print("File verification: PASS")
 
         # Display progress during larger tests.
@@ -602,44 +422,21 @@ def main():
 
             print(
                 f"Processed {index} "
-                f"of {len(selected)} files."
-            )
+                f"of {len(selected)} files.")
 
     # Display the final preparation results.
     print("\n" + "=" * 50)
-
     print("PREPARATION SUMMARY")
-
     print("=" * 50)
+    print("Files processed:", len(selected))
 
-    print(
-        "Files processed:",
-        len(selected)
-    )
-
-    print(
-        "Total grasps:",
-        total_grasps
-    )
-
-    print(
-        "Total configurations:",
-        total_grasps * 3
-    )
-
-    print(
-        "Expected metric records:",
-        total_grasps
-    )
-
-    print(
-        "Expected validity records:",
-        total_grasps * 5
-    )
+    print("Total grasps:", total_grasps )
+    print( "Total configurations:", total_grasps * 3 )
+    print( "Expected metric records:",total_grasps )
+    print( "Expected validity records:", total_grasps * 5)
 
     print("\nPreparation completed successfully.")
     print("No database records inserted yet.")
-
 
 # Execute the main program.
 if __name__ == "__main__":
