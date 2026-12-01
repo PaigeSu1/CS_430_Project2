@@ -1,5 +1,4 @@
 # Connect to MySQL
-
 import mysql.connector
 from getpass import getpass
 
@@ -8,6 +7,7 @@ def connect_to_database():
     """
     Establish a connection to the Team 3 MySQL database.
     This function can be reused by the importer and exporter.
+    This will be a fundamental part of the program, to be a reuseable component. 
     """
 
     username = input("MySQL user [root]: ").strip()
