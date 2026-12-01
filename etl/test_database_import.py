@@ -1,4 +1,3 @@
-
 from import_bodex import (
     DATA,
     read_allocation,
@@ -13,51 +12,30 @@ from db_connection import connect_to_database
 
 
 def main():
-
     # Select the first assigned source file.
     row = read_allocation()[0]
-
     source_path = get_source_path(row)
 
     # Locate the original object mesh.
     mesh_reference = row["mesh_reference"]
-
-    mesh_relative = mesh_reference.split(
-        "::", 1
-    )[-1]
-
+    mesh_relative = mesh_reference.split("::", 1)[-1]
     mesh_path = DATA / mesh_relative
 
     if not mesh_path.is_file():
-
-        raise FileNotFoundError(
-            f"Missing mesh: {mesh_path}"
-        )
+        raise FileNotFoundError(f"Missing mesh: {mesh_path}")
 
     connection = connect_to_database()
-
     cursor = connection.cursor()
 
     try:
-
         # Create an import operation.
         run_id = create_ingest_run(cursor)
-
         print("Ingest run created:", run_id)
 
         # Register the original grasp file.
-        source_asset_id = register_asset(
-            cursor,
-            row["source_file"],
-            source_path,
-            "npy",
-            run_id
-        )
+        source_asset_id = register_asset(cursor, row["source_file"], source_path,"npy",run_id)
 
-        print(
-            "Source asset registered:",
-            source_asset_id
-        )
+        print("Source asset registered:", source_asset_id)
 
         # Register the original object mesh.
         mesh_asset_id = register_asset(
@@ -68,28 +46,14 @@ def main():
             run_id
         )
 
-        print(
-            "Mesh asset registered:",
-            mesh_asset_id
-        )
+        print("Mesh asset registered:",mesh_asset_id )
 
         # Register the research object.
-        object_id = register_object(
-            cursor,
-            row,
-            mesh_asset_id,
-            run_id
-        )
-
+        object_id = register_object(cursor,row, mesh_asset_id, run_id)
         print("Object registered:", object_id)
 
         # Register both split assignments.
-        register_split(
-            cursor,
-            object_id,
-            row,
-            run_id
-        )
+        register_split(cursor,object_id, row,run_id)
 
         print("Split assignment registered.")
 
@@ -133,5 +97,4 @@ def main():
 
 
 if __name__ == "__main__":
-
     main()
