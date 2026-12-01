@@ -1,4 +1,3 @@
-
 from pathlib import Path
 from collections import Counter
 
@@ -13,74 +12,43 @@ from db_connection import connect_to_database
 from validation_checks import validate_grasp
 
 
-# ==================================================
-# 1. PROJECT LOCATIONS
-# ==================================================
-
+# Find Porject locations 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 ALLOCATION = ROOT / "team_3.csv"
-
 DATASET = "bodex"
 
 HANDS = {
     "shadow": "bodex_shadow_right",
     "allegro": "bodex_allegro_right",
     "leap": "bodex_leap_right"
-}
+         }
 
 
-# ==================================================
-# 2. COMMAND-LINE ARGUMENTS
-# ==================================================
+# Get items needed using commnad lines parsers and built in python items. 
 
 def get_arguments():
 
-    parser = argparse.ArgumentParser(
-        description="Team 3 BODex MySQL Importer"
-    )
-
-    parser.add_argument(
-        "--limit",
-        type=int,
-        default=None
-    )
-
-    parser.add_argument(
-        "--object",
-        type=str,
-        default=None
-    )
-
+    parser = argparse.ArgumentParser(description="Team 3 BODex MySQL Importer")
+    parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--object", type=str, default=None)
     return parser.parse_args()
 
 
-# ==================================================
-# 3. READ THE ORIGINAL ALLOCATION
-# ==================================================
-
+# Read in the oringal data allocation file into program
 def read_allocation():
 
-    with ALLOCATION.open(
-        encoding="utf-8-sig",
-        newline=""
-    ) as file:
-
+    with ALLOCATION.open(encoding="utf-8-sig", newline="") as file:
         return list(csv.DictReader(file))
 
 
 def select_files(rows, arguments):
 
     if arguments.object is not None:
-
-        rows = [
-            row for row in rows
-            if row["source_object_id"]
-            == arguments.object
-        ]
+        rows = [row for row in rows
+            if row["source_object_id"] == arguments.object]
 
     if arguments.limit is not None:
-
         if arguments.limit <= 0:
             raise ValueError("Limit must be positive.")
 
@@ -92,50 +60,34 @@ def select_files(rows, arguments):
     return rows
 
 
-# ==================================================
-# 4. SOURCE FILE LOCATIONS AND CHECKSUMS
-# ==================================================
-
+# Find source files loaction in program and run checksums for exists
 def get_source_path(reference):
 
     relative = reference.split("::", 1)[-1]
-
     path = DATA / relative
 
     if not path.is_file():
         raise FileNotFoundError(path)
-
     return path
 
-
+# sha256
 def calculate_sha256(path):
-
     checksum = hashlib.sha256()
-
     with path.open("rb") as file:
-
         while True:
-
             block = file.read(1024 * 1024)
-
             if not block:
                 break
-
             checksum.update(block)
 
     return checksum.hexdigest()
 
 
-# ==================================================
-# 5. LOAD VERIFIED JOINT LIMITS
-# ==================================================
-
+# load in verfiryed joint limits 
 def load_joint_limits(cursor):
 
     limits = {}
-
     for hand, gripper_id in HANDS.items():
-
         cursor.execute("""
             SELECT
                 joint_index,
@@ -147,57 +99,36 @@ def load_joint_limits(cursor):
         """, (gripper_id,))
 
         rows = cursor.fetchall()
-
         expected = 22 if hand == "shadow" else 16
 
         if len(rows) != expected:
-            raise ValueError(
-                f"Incorrect joint count for {hand}"
-            )
+            raise ValueError(f"Incorrect joint count for {hand}")
 
         if [r[0] for r in rows] != list(range(expected)):
-            raise ValueError(
-                f"Incorrect joint order for {hand}"
-            )
+            raise ValueError(f"Incorrect joint order for {hand}")
 
-        lower = np.array(
-            [row[1] for row in rows],
-            dtype=np.float64
-        )
+        lower = np.array([row[1] for row in rows],dtype=np.float64)
 
-        upper = np.array(
-            [row[2] for row in rows],
-            dtype=np.float64
-        )
+        upper = np.array([row[2] for row in rows],dtype=np.float64)
 
         if not np.isfinite(lower).all():
-            raise ValueError(
-                f"Missing lower limits for {hand}"
-            )
+            raise ValueError(f"Missing lower limits for {hand}")
 
         if not np.isfinite(upper).all():
-            raise ValueError(
-                f"Missing upper limits for {hand}"
-            )
+            raise ValueError(f"Missing upper limits for {hand}")
 
         if np.any(lower > upper):
-            raise ValueError(
-                f"Invalid joint limits for {hand}"
-            )
+            raise ValueError(f"Invalid joint limits for {hand}")
 
         limits[hand] = (lower, upper)
 
     return limits
 
 
-# ==================================================
-# 6. INGEST RUN MANAGEMENT
-# ==================================================
+# Load in uuid and ingest run mangement 
 
 def create_ingest_run(cursor):
-
     run_id = str(uuid.uuid4())
-
     cursor.execute("SELECT VERSION()")
     mysql_version = cursor.fetchone()[0]
 
@@ -252,11 +183,7 @@ def update_ingest_run(
         run_id
     ))
 
-
-# ==================================================
-# 7. REGISTER ORIGINAL SOURCE ASSETS
-# ==================================================
-
+# Load in all oringal source assets and save it in program. 
 def register_asset(
     cursor,
     reference,
@@ -266,7 +193,6 @@ def register_asset(
 ):
 
     relative = reference.split("::", 1)[-1]
-
     checksum = calculate_sha256(path)
 
     cursor.execute("""
@@ -279,12 +205,8 @@ def register_asset(
     existing = cursor.fetchone()
 
     if existing is not None:
-
         if existing[1] != checksum:
-            raise ValueError(
-                f"Source checksum changed: {relative}"
-            )
-
+            raise ValueError(f"Source checksum changed: {relative}")
         return existing[0], checksum
 
     cursor.execute("""
@@ -318,10 +240,7 @@ def register_asset(
     return cursor.lastrowid, checksum
 
 
-# ==================================================
-# 8. REGISTER OBJECTS
-# ==================================================
-
+# Regiser all objects
 def register_object(
     cursor,
     row,
@@ -342,7 +261,6 @@ def register_object(
     existing = cursor.fetchone()
 
     if existing is not None:
-
         if existing[1] != row["category"]:
             raise ValueError("Conflicting category.")
 
@@ -375,17 +293,10 @@ def register_object(
     return cursor.lastrowid
 
 
-# ==================================================
-# 9. REGISTER SPLIT ASSIGNMENTS
-# ==================================================
-
+# register the spilt assigments 
 def register_split(cursor, object_id, row, run_id):
 
-    expected = (
-        row["split"],
-        row["split_origin"],
-        row["source_official_split"]
-    )
+    expected = (row["split"], row["split_origin"], row["source_official_split"])
 
     cursor.execute("""
         SELECT split, split_origin, source_official_split
@@ -396,10 +307,8 @@ def register_split(cursor, object_id, row, run_id):
     existing = cursor.fetchone()
 
     if existing is not None:
-
         if existing != expected:
             raise ValueError("Conflicting split.")
-
         return
 
     cursor.execute("""
@@ -418,10 +327,7 @@ def register_split(cursor, object_id, row, run_id):
     ))
 
 
-# ==================================================
-# 10. REGISTER PHYSICAL PROPERTIES
-# ==================================================
-
+# Register Physical Properties 
 def register_physical_properties(
     cursor,
     object_id,
@@ -523,10 +429,7 @@ def register_physical_properties(
         ))
 
 
-# ==================================================
-# 11. FILE-LEVEL IMPORT PROVENANCE
-# ==================================================
-
+# File level importions and the amount of provenaice that each files has 
 def register_ingest_file(
     cursor,
     run_id,
@@ -566,10 +469,7 @@ def register_ingest_file(
     ))
 
 
-# ==================================================
-# 12. IMPORT ONE COMPLETE SOURCE FILE
-# ==================================================
-
+# import one complete source file
 def import_source_file(
     cursor,
     row,
@@ -578,21 +478,13 @@ def import_source_file(
 ):
 
     source_path = get_source_path(row["source_file"])
-
     object_code = row["source_object_id"]
-
     variant = source_path.stem
-
     relative = row["source_file"].split("::", 1)[-1]
-
     hand = relative.split("/")[0].replace("bodex_", "")
-
     gripper_id = HANDS[hand]
-
     lower, upper = joint_limits[hand]
-
     expected_width = 7 + len(lower)
-
     expected_count = int(row["est_grasps"])
 
     # Read original grasp arrays.
@@ -689,16 +581,9 @@ def import_source_file(
     )
 
     # Register the original scene configuration.
-    scene_relative = (
-        f"DGN_2k/scene_cfg/{object_code}/"
-        f"floating/{variant}.npy"
-    )
-
+    scene_relative = (f"DGN_2k/scene_cfg/{object_code}/"f"floating/{variant}.npy")
     scene_path = DATA / scene_relative
-
-    expected_scene_path = (
-        f"assets/object/{scene_relative}"
-    )
+    expected_scene_path = (f"assets/object/{scene_relative}")
 
     scene_asset_id, _ = register_asset(
         cursor,
@@ -739,9 +624,7 @@ def import_source_file(
 
     for index in range(expected_count):
 
-        source_grasp_id = (
-            f"{hand}:{variant}:{index}"
-        )
+        source_grasp_id = (f"{hand}:{variant}:{index}")
 
         grasp_rows.append((
             object_id,
@@ -796,17 +679,11 @@ def import_source_file(
 
     # Prepare child records for each grasp.
     for index in range(expected_count):
-
         grasp_id = grasp_ids[index]
-
         for stage, values in stages.items():
-
             configuration = values[index]
-
             root = configuration[:7].tolist()
-
             joints = configuration[7:].tolist()
-
             configuration_rows.append((
                 grasp_id,
                 stage,
@@ -835,17 +712,10 @@ def import_source_file(
         )
 
         for check_code, passed in results.items():
-
             if not passed:
                 failures[check_code] += 1
 
-            validity_rows.append((
-                grasp_id,
-                check_code,
-                None,
-                int(passed),
-                run_id
-            ))
+            validity_rows.append((grasp_id, check_code, None, int(passed),run_id))
 
     # Insert all three configuration stages.
     cursor.executemany("""
@@ -915,16 +785,11 @@ def import_source_file(
     return expected_count, expected_count, summary
 
 
-# ==================================================
-# 13. MAIN IMPORT PROGRAM
-# ==================================================
-
+# How to read in the import statments and the variouse main itmes also needed
 def main():
 
     arguments = get_arguments()
-
     rows = read_allocation()
-
     selected = select_files(rows, arguments)
 
     print("=" * 50)
@@ -934,9 +799,7 @@ def main():
     print("Selected files:", len(selected))
 
     connection = connect_to_database()
-
     connection.autocommit = False
-
     cursor = connection.cursor()
 
     total_parsed = 0
@@ -951,15 +814,11 @@ def main():
     try:
 
         joint_limits = load_joint_limits(cursor)
-
         run_id = create_ingest_run(cursor)
-
         connection.commit()
-
         print("Ingest run:", run_id)
 
         for index, row in enumerate(selected, start=1):
-
             parsed, loaded, summary = import_source_file(
                 cursor,
                 row,
@@ -1040,13 +899,7 @@ def main():
         connection.rollback()
 
         if run_id is not None:
-
-            update_ingest_run(
-                cursor,
-                run_id,
-                total_parsed,
-                total_loaded,
-                0,
+            update_ingest_run(cursor,run_id, total_parsed, total_loaded, 0,
                 {
                     "status": "interrupted",
                     "completed_files": completed_files,
@@ -1055,7 +908,6 @@ def main():
                 },
                 finished=True
             )
-
             connection.commit()
 
         print("\nIMPORT STOPPED:", error)
@@ -1068,10 +920,8 @@ def main():
         raise
 
     finally:
-
         cursor.close()
         connection.close()
-
 
 if __name__ == "__main__":
     main()
