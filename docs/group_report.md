@@ -3,7 +3,7 @@ CS430: Database Systems
 Members: Amarachi, Diana, Paige, Yash
 
 ## Project Overview
-This project is Team 3's implementation of the CS 430 Multi-Source Robotic Grasping Database project at Truman State University. Our goal is to design and implement a relational MySQL database that organizes robotic grasping data from the BODex dataset.
+Our goal is to design and implement a relational MySQL database that organizes robotic grasping data from the BODex dataset.
 
 The database is designed to store information about robotic hands, objects, grasp configurations, simulation metrics, validity checks, dataset sources, and data provenance. It follows the project's requirements for a normalized relational design (Third Normal Form, or 3NF), using primary keys, foreign keys, unique constraints, and appropriate data types to maintain data integrity and consistency.
 
