@@ -1,28 +1,19 @@
 #Makes six generated exports
-
 from pathlib import Path
 import csv
 
 from db_connection import connect_to_database
 
-
-# ==================================================
-# 1. EXPORT DIRECTORY
-# ==================================================
-
+# export directory
 ROOT = Path(__file__).resolve().parent.parent
 EXPORTS = ROOT / "exports"
 
 EXPORTS.mkdir(exist_ok=True)
 
-
-# ==================================================
-# 2. REQUIRED RESEARCH EXPORT QUERIES
-# ==================================================
-
+# Required exports queries that are mandtory to have in file 
+# this will help to make the 6 csv files. 
 EXPORT_QUERIES = {
-
-    # Export 1: Grasp and metric manifest
+    # Export 1: Grasp and metric manifest, combine the reseach data. 
     "export_manifest.csv": """
         SELECT
             d.dataset_code AS source_name,
@@ -237,17 +228,12 @@ EXPECTED_COUNTS = {
 def export_query(connection, filename, query):
 
     cursor = connection.cursor(buffered=False)
-
     output_path = EXPORTS / filename
-
     temporary_path = EXPORTS / (filename + ".tmp")
-
     count = 0
-
     print("\nExporting:", filename, flush=True)
 
     try:
-
         cursor.execute(query)
 
         headers = [
@@ -262,24 +248,17 @@ def export_query(connection, filename, query):
         ) as file:
 
             writer = csv.writer(file)
-
             # Always write the required header.
             writer.writerow(headers)
-
             # Read records in manageable batches.
             while True:
-
                 rows = cursor.fetchmany(5000)
-
                 if not rows:
                     break
-
                 writer.writerows(rows)
-
                 count += len(rows)
 
                 if count % 100000 == 0:
-
                     print(
                         f"  {count:,} rows written",
                         flush=True
@@ -296,18 +275,13 @@ def export_query(connection, filename, query):
         expected = EXPECTED_COUNTS[filename]
 
         if expected is not None:
-
             if count == expected:
-
                 print("Row count verification: PASS")
-
             else:
-
                 print(
                     f"WARNING: Expected {expected:,} "
                     f"rows, found {count:,}"
                 )
-
         return count
 
     finally:
@@ -315,9 +289,7 @@ def export_query(connection, filename, query):
         cursor.close()
 
 
-# ==================================================
-# 5. MAIN EXPORT PROGRAM
-# ==================================================
+# Main export program 
 
 def main():
 
@@ -330,10 +302,8 @@ def main():
     results = {}
 
     try:
-
         # Confirm the full grasp import is complete.
         cursor = connection.cursor()
-
         cursor.execute("""
             SELECT COUNT(*)
             FROM grasps g
@@ -343,7 +313,6 @@ def main():
         """)
 
         grasp_count = cursor.fetchone()[0]
-
         cursor.close()
 
         if grasp_count != 1359944:
@@ -356,7 +325,6 @@ def main():
 
         # Generate all six research exports.
         for filename, query in EXPORT_QUERIES.items():
-
             results[filename] = export_query(
                 connection,
                 filename,
@@ -378,8 +346,8 @@ def main():
             and count != EXPECTED_COUNTS[filename]
         ]
 
+        # Error Handling 
         if mismatches:
-
             raise RuntimeError(f"Export count mismatches: {mismatches}")
 
         print("\nAll six exports completed.")
@@ -387,7 +355,6 @@ def main():
 
     finally:
         connection.close()
-
 
 if __name__ == "__main__":
     main()
