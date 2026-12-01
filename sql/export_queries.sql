@@ -2,10 +2,7 @@ USE cs430_team3;
 
 -- QUERY H: Required research exports
 
--- ==================================
 -- Export 1: export_manifest.csv
--- ==================================
-
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
@@ -54,10 +51,7 @@ SELECT
             ON o.object_id = s.object_id
         WHERE o.dataset_code = 'bodex';
 
--- ==================================
 -- Export 2: object_properties_export.csv
--- ==================================
-
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
@@ -82,10 +76,7 @@ SELECT
             ON p.source_asset_id = a.asset_id
         WHERE o.dataset_code = 'bodex';
 
--- ==================================
 -- Export 3: scene_links_export.csv
--- ==================================
-
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
@@ -105,10 +96,7 @@ SELECT
             ON s.dataset_code = d.dataset_code
         WHERE d.dataset_code = 'bodex';
 
--- ==================================
 -- Export 4: grasp_validity_export.csv
--- ==================================
-
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
@@ -136,10 +124,7 @@ SELECT
             ON v.scene_id = s.scene_id
         WHERE o.dataset_code = 'bodex';
 
--- ==================================
 -- Export 5: ingest_runs_export.csv
--- ==================================
-
 SELECT
             r.ingest_run_id,
             r.script_name,
@@ -161,10 +146,7 @@ SELECT
             ON f.asset_id = a.asset_id
         WHERE a.dataset_code = 'bodex';
 
--- ==================================
 -- Export 6: grasp_configurations_export.csv
--- ==================================
-
 SELECT
             d.dataset_code AS source_name,
             d.source_version,
