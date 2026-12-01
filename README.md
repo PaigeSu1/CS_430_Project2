@@ -74,7 +74,7 @@ This package implements the 20 logical tables from the project instructions, sha
   * [team_3_data_dictionary.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/main/team_3_data_dictionary.csv)
   * [SOURCE_INVENTORY.csv](https://github.com/PaigeSu1/CS_430_Project2/blob/main/SOURCE%20INVENTORY%20.csv)
 * [`exports/`](https://drive.google.com/drive/folders/1K5DzUf4QtPHZmwik2Clkoz0muhsvRzQW?usp=sharing) *(stored in the exports folder in Google Drive)*
-  * [export_manifest.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
+  * [export_manifest.csv](https://drive.google.com/drive/folders/1K5DzUf4QtPHZmwik2Clkoz0muhsvRzQW)
   * [object_properties_export.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
   * [scene_links_export.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
   * [grasp_validity_export.csv](https://drive.google.com/drive/folders/1wHlYhYsXFwjlsi-1I9xQHw4g-wEYjXsf)
