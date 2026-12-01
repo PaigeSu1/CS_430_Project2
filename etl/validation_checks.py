@@ -1,10 +1,5 @@
-
 import numpy as np
-
-
-# --------------------------------------------------
-# CHECK 1: FINITE CONFIGURATION VALUES
-# --------------------------------------------------
+# check all the finite configuration values 
 
 def check_finite(pregrasp, grasp, squeeze):
     """
@@ -19,9 +14,7 @@ def check_finite(pregrasp, grasp, squeeze):
     )
 
 
-# --------------------------------------------------
-# CHECK 2: QUATERNION UNIT NORM
-# --------------------------------------------------
+# Convert all the data into quaternion unit norm. 
 
 def check_quaternion(pregrasp, grasp, squeeze):
     """
@@ -30,9 +23,7 @@ def check_quaternion(pregrasp, grasp, squeeze):
     """
 
     for configuration in [pregrasp, grasp, squeeze]:
-
         quaternion = configuration[3:7]
-
         norm = np.linalg.norm(quaternion)
 
         if not np.isclose(
@@ -46,10 +37,8 @@ def check_quaternion(pregrasp, grasp, squeeze):
     return True
 
 
-# --------------------------------------------------
-# CHECK 3: SQUEEZE IDENTITY
-# --------------------------------------------------
 
+# squeeze identity
 def check_squeeze(pregrasp, grasp, squeeze):
     """
     Verify that the squeeze configuration follows
@@ -77,10 +66,7 @@ def check_squeeze(pregrasp, grasp, squeeze):
     return bool(root_matches and joints_match)
 
 
-# --------------------------------------------------
-# CHECK 4: EVALUATION JOINT LIMITS
-# --------------------------------------------------
-
+# Evaulate joing limits 
 def check_joint_limits(
     pregrasp,
     grasp,
@@ -146,10 +132,8 @@ def check_joint_limits(
     return True
 
 
-# --------------------------------------------------
-# CHECK 5: SOURCE SCENE PATH
-# --------------------------------------------------
 
+# Check on the source scene path 
 def check_scene_path(actual_path, expected_path):
     """
     Verify that the original scene path matches
@@ -163,10 +147,7 @@ def check_scene_path(actual_path, expected_path):
     return actual == expected
 
 
-# --------------------------------------------------
-# MAIN VALIDATION FUNCTION
-# --------------------------------------------------
-
+#Main validation function 
 def validate_grasp(
     pregrasp,
     grasp,
@@ -185,40 +166,21 @@ def validate_grasp(
     """
 
     # Convert values to double precision.
-    pregrasp = np.asarray(
-        pregrasp,
-        dtype=np.float64
-    )
-
-    grasp = np.asarray(
-        grasp,
-        dtype=np.float64
-    )
-
-    squeeze = np.asarray(
-        squeeze,
-        dtype=np.float64
-    )
+    pregrasp = np.asarray(pregrasp, dtype=np.float64 )
+    grasp = np.asarray(grasp,dtype=np.float64)
+    squeeze = np.asarray( squeeze,dtype=np.float64)
 
     # Verify configuration dimensions.
     expected_width = 7 + len(lower_limits)
 
     for configuration in [pregrasp, grasp, squeeze]:
-
         if configuration.shape != (expected_width,):
-            raise ValueError(
-                "Incorrect configuration dimensions."
-            )
+            raise ValueError("Incorrect configuration dimensions.")
 
     # Return all five validity outcomes.
     return {
-
         "load_pose_finite":
-            check_finite(
-                pregrasp,
-                grasp,
-                squeeze
-            ),
+            check_finite(pregrasp, grasp, squeeze),
 
         "bodex_quat_unit_norm":
             check_quaternion(
